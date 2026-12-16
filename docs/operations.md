@@ -14,7 +14,7 @@ Run `npm run check:catalog` with the same publishable environment used for the w
 1. Run `npm ci`, `npm test` and `npm run check:catalog`. The tests need no credentials.
 2. Run `npm run build`. Review the sitemap counts in the log. A failed fetch preserves the previous XML file. Confirm freshness before release. Published records are enumerated in stable pages, including archived deadlines.
 3. Run `npm run preview`. Check the public homepage totals, a real scholarship, calendar import, a filtered URL and mobile navigation. Verify provider time zones independently. Calendar exports are snapshots and do not update after download.
-4. Confirm retry, empty and missing-detail states. Test saved listings and admin workflows only with approved test accounts. Full-project lint and type checks have legacy failures, including old Base44 copies and shared component typings.
+4. Confirm retry, empty and missing-detail states. Test saved listings and admin workflows only with approved test accounts. Run `npm run lint` and `npm run typecheck` for the active application. Archived Base44 copies stay in history and are excluded from these checks.
 5. Require explicit approval for production deployment. Never change the production project, DNS, Vercel connection or database as part of a routine build.
 
 ## Contributor notes

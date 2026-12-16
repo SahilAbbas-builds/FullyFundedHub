@@ -13,6 +13,10 @@ FullyFundedHub helps students find scholarships and internships, check deadlines
 - **Publishing** — Editors review opportunities and blog posts. Public queries select published records and keep expired listings separate.
 - **Reliability** — Failed requests offer a retry. A read-only check compares the public catalog with an individual scholarship detail request.
 
+## Review evidence
+
+[Verification record](docs/verification.md) · [Provider and deadline checks](docs/application-review.md) · [Access review](docs/access-review.md) · [Release plan](docs/release-plan.md)
+
 ## Architecture
 
 | Area | Implementation |

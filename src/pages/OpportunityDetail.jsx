@@ -168,6 +168,9 @@ export default function OpportunityDetail() {
                   )}
                 </div>
               </div>
+              {daysLeft !== null && daysLeft < 0 && (
+                <p className="mt-3 text-sm text-amber-300">This deadline has passed. Check the provider’s site for the next intake.</p>
+              )}
               <DeadlineTools key={opp.id} opportunity={opp} url={pageUrl} />
             </div>
 
@@ -264,7 +267,7 @@ export default function OpportunityDetail() {
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 w-full px-5 py-3.5 bg-primary text-primary-foreground rounded-xl text-sm font-semibold hover:bg-primary/90 transition-all shadow-lg shadow-primary/25"
                 >
-                  Apply Now <ExternalLink className="w-4 h-4" />
+                  {daysLeft !== null && daysLeft < 0 ? 'View official page' : 'Apply Now'} <ExternalLink className="w-4 h-4" />
                 </a>
               )}
               {official && <p className="mt-2 break-all text-center text-xs text-muted-foreground">

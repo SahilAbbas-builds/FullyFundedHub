@@ -50,6 +50,7 @@ export const AuthProvider = ({ children }) => {
   const checkUserAuth = async () => {
     try {
       setIsLoadingAuth(true);
+      setAuthError(null);
       const { data: { session }, error } = await supabase.auth.getSession();
 
       if (error) throw error;
