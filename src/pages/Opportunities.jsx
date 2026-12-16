@@ -1,6 +1,8 @@
-﻿import { useState, useEffect, useMemo } from 'react';
+﻿import { useState, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { supabase } from '@/api/supabaseClient';
+import CatalogError from '@/components/CatalogError';
+import { useCatalog } from '@/hooks/useCatalog';
+import { byDeadline, daysUntil, filterKeys, matches } from '@/lib/catalog';
 import OpportunityCard from '@/components/OpportunityCard';
 import CustomSelect from '@/components/CustomSelect';
 import SEO from '@/components/SEO';
@@ -12,38 +14,13 @@ const OPP_TYPES = ['Scholarship', 'Internship'];
 
 export default function Opportunities() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const [opportunities, setOpportunities] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [search, setSearch] = useState(searchParams.get('q') || '');
-  const [filters, setFilters] = useState({
-    opportunity_type: '',
-    degree_level: '',
-    funding_type: '',
-    country: '',
-    field_of_study: '',
-  });
+  const { data: opportunities = [], isPending: loading, isError, refetch } = useCatalog();
+  const search = searchParams.get('q') || '';
+  const filters = useMemo(() => Object.fromEntries(
+    filterKeys.map(key => [key, searchParams.get(key) || ''])
+  ), [searchParams]);
   const [sortByDeadline, setSortByDeadline] = useState(true);
   const [showFilters, setShowFilters] = useState(false);
-
-  useEffect(() => {
-    const loadOpportunities = async () => {
-      let query = supabase
-        .from('opportunities')
-        .select('*')
-        .eq('status', 'published')
-        .limit(200);
-
-      query = sortByDeadline
-        ? query.order('deadline', { ascending: true })
-        : query.order('created_at', { ascending: false });
-
-      const { data } = await query;
-      setOpportunities(data || []);
-      setLoading(false);
-    };
-
-    loadOpportunities().catch(() => setLoading(false));
-  }, [sortByDeadline]);
 
   const countries = useMemo(() => {
     return [...new Set(opportunities.map((o) => o.country).filter(Boolean))].sort();
@@ -54,41 +31,24 @@ export default function Opportunities() {
   }, [opportunities]);
 
   const { activeListings, expiredListings } = useMemo(() => {
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    const active = [];
-    const expired = [];
-    opportunities.forEach((opp) => {
-      if (filters.opportunity_type && opp.opportunity_type !== filters.opportunity_type) return;
-      if (filters.degree_level && opp.degree_level !== filters.degree_level) return;
-      if (filters.funding_type && opp.funding_type !== filters.funding_type) return;
-      if (filters.country && opp.country !== filters.country) return;
-      if (filters.field_of_study && opp.field_of_study !== filters.field_of_study) return;
-      if (search) {
-        const q = search.toLowerCase();
-        const haystack = [opp.title, opp.organization, opp.country, opp.field_of_study, opp.description]
-          .filter(Boolean).join(' ').toLowerCase();
-        if (!haystack.includes(q)) return;
-      }
-      if (opp.deadline && new Date(opp.deadline) < today) {
-        expired.push(opp);
-      } else {
-        active.push(opp);
-      }
-    });
-    return { activeListings: active, expiredListings: expired };
-  }, [opportunities, filters, search]);
+    const activeListings = [];
+    const expiredListings = [];
+    const sorted = opportunities.filter(row => matches(row, filters, search));
+    sorted.sort(sortByDeadline ? byDeadline : (a, b) => (b.created_at || '').localeCompare(a.created_at || ''));
+    for (const row of sorted) {
+      (daysUntil(row.deadline) < 0 ? expiredListings : activeListings).push(row);
+    }
+    return { activeListings, expiredListings };
+  }, [opportunities, filters, search, sortByDeadline]);
 
   const updateFilter = (key, value) => {
-    setFilters((prev) => ({ ...prev, [key]: value }));
+    const next = new URLSearchParams(searchParams);
+    if (value) next.set(key, value);
+    else next.delete(key);
+    setSearchParams(next, { replace: true });
   };
 
-  const clearFilters = () => {
-    setFilters({ opportunity_type: '', degree_level: '', funding_type: '', country: '', field_of_study: '' });
-    setSearch('');
-    setSearchParams({});
-  };
-
+  const clearFilters = () => setSearchParams({});
   const hasActiveFilters = Object.values(filters).some(Boolean) || search;
 
   return (
@@ -105,15 +65,15 @@ export default function Opportunities() {
         <div className="relative flex-1">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
           <input
-            type="text"
+            type="text" aria-label="Search opportunities"
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => updateFilter('q', e.target.value)}
             placeholder="Search by keyword, country, or field…"
             className="w-full pl-11 pr-4 py-3 rounded-xl glass-card border border-white/10 outline-none text-sm focus:border-primary/40 transition-colors"
           />
         </div>
         <button
-          onClick={() => setShowFilters(!showFilters)}
+          aria-expanded={showFilters} onClick={() => setShowFilters(!showFilters)}
           className="sm:hidden flex items-center justify-center gap-2 px-4 py-3 rounded-xl glass-card text-sm font-medium"
         >
           <SlidersHorizontal className="w-4 h-4" /> Filters
@@ -162,15 +122,15 @@ export default function Opportunities() {
 
         {/* Results */}
         <div className="flex-1 min-w-0">
-          <p className="text-sm text-muted-foreground mb-4">{loading ? 'Loading…' : `${activeListings.length} opportunit${activeListings.length === 1 ? 'y' : 'ies'} found`}</p>
+          <p role="status" className="text-sm text-muted-foreground mb-4">{isError ? null : loading ? 'Loading…' : `${activeListings.length} active opportunit${activeListings.length === 1 ? 'y' : 'ies'} found`}</p>
 
-          {loading ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {isError ? <CatalogError retry={refetch} /> : loading ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
               {[...Array(6)].map((_, i) => <div key={i} className="h-64 rounded-2xl glass-card animate-pulse" />)}
             </div>
           ) : activeListings.length > 0 ? (
             <>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
                 {activeListings.map((opp) => <OpportunityCard key={opp.id} opportunity={opp} />)}
               </div>
 
@@ -180,7 +140,7 @@ export default function Opportunities() {
                     <Clock className="w-5 h-5 text-muted-foreground" />
                     <h2 className="font-heading text-xl font-bold text-muted-foreground">Expired ({expiredListings.length})</h2>
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 opacity-60">
+                  <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 opacity-60">
                     {expiredListings.map((opp) => <OpportunityCard key={opp.id} opportunity={opp} />)}
                   </div>
                 </div>
@@ -199,14 +159,14 @@ export default function Opportunities() {
                 <Clock className="w-5 h-5 text-muted-foreground" />
                 <h2 className="font-heading text-xl font-bold text-muted-foreground">Expired ({expiredListings.length})</h2>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 opacity-60">
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 opacity-60">
                 {expiredListings.map((opp) => <OpportunityCard key={opp.id} opportunity={opp} />)}
               </div>
             </>
           ) : (
             <div className="glass-card rounded-2xl py-20 text-center">
               <Inbox className="w-12 h-12 text-muted-foreground/50 mx-auto mb-4" />
-              <p className="text-muted-foreground">No opportunities match your filters.</p>
+              <p className="text-muted-foreground">{hasActiveFilters ? 'No opportunities match your filters.' : 'No published opportunities yet.'}</p>
               {hasActiveFilters && (
                 <button onClick={clearFilters} className="mt-4 text-sm text-primary hover:underline">Clear filters</button>
               )}

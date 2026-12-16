@@ -12,7 +12,8 @@
 // dist/ by Vite's static `public/` copy step.
 
 import { createClient } from '@supabase/supabase-js';
-import { writeFileSync, readFileSync, existsSync } from 'node:fs';
+import { loadEnv as loadViteEnv } from 'vite';
+import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
@@ -20,25 +21,12 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SITE_URL = 'https://fullyfundedhub.com';
 
 function loadEnv() {
-  // Prefer real process env (what Vercel provides during build). Fall back
-  // to reading .env directly for local `npm run build` runs.
-  let url = process.env.VITE_SUPABASE_URL;
-  let key = process.env.VITE_SUPABASE_PUBLISHABLE_KEY;
-
-  if ((!url || !key)) {
-    const envPath = path.resolve(__dirname, '..', '.env');
-    if (existsSync(envPath)) {
-      const lines = readFileSync(envPath, 'utf-8').split(/\r?\n/);
-      for (const line of lines) {
-        const match = line.match(/^([A-Z_]+)=(.*)$/);
-        if (!match) continue;
-        const [, k, v] = match;
-        if (k === 'VITE_SUPABASE_URL') url = url || v.trim();
-        if (k === 'VITE_SUPABASE_PUBLISHABLE_KEY') key = key || v.trim();
-      }
-    }
+  const env = loadViteEnv('production', path.resolve(__dirname, '..'), 'VITE_SUPABASE_');
+  const url = env.VITE_SUPABASE_URL?.trim();
+  const key = env.VITE_SUPABASE_PUBLISHABLE_KEY?.trim();
+  if (!url || !key?.startsWith('sb_publishable_') || !/^https:\/\//.test(url)) {
+    throw new Error('Set VITE_SUPABASE_URL (HTTPS) and VITE_SUPABASE_PUBLISHABLE_KEY (publishable only).');
   }
-
   return { url, key };
 }
 
@@ -74,11 +62,8 @@ async function main() {
 
   let dynamicUrls = [];
 
-  if (!url || !key) {
-    console.warn('[generate-sitemap] Missing Supabase env vars — writing static-only sitemap.');
-  } else {
     try {
-      const supabase = createClient(url, key);
+      const supabase = createClient(url, key, { global: { fetch: (input, init) => fetch(input, { ...init, signal: AbortSignal.timeout(8000) }) } });
 
       const { data: opportunities, error: oppErr } = await supabase
         .from('opportunities')
@@ -106,10 +91,10 @@ async function main() {
       ];
 
       console.log(`[generate-sitemap] Included ${opportunities?.length ?? 0} opportunities and ${posts?.length ?? 0} blog posts.`);
-    } catch (err) {
-      console.warn('[generate-sitemap] Failed to fetch dynamic URLs, writing static-only sitemap:', err.message);
+    } catch {
+      console.warn('[generate-sitemap] Fetch failed. Keeping existing sitemap.');
+      return;
     }
-  }
 
   const allUrls = [...staticUrls, ...dynamicUrls];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${allUrls.map((u) => urlEntry(u.loc, u)).join('')}</urlset>\n`;
@@ -120,7 +105,6 @@ async function main() {
 }
 
 main().catch((err) => {
-  console.error('[generate-sitemap] Fatal error:', err);
-  // Don't fail the whole build over the sitemap — worst case it's stale.
-  process.exit(0);
+  console.error('[generate-sitemap]', err.message);
+  process.exitCode = 1;
 });

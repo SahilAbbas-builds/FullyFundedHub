@@ -1,32 +1,15 @@
-﻿import { useState, useEffect, useRef } from 'react';
+﻿import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { motion, useInView, animate } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { supabase } from '@/api/supabaseClient';
 import HeroBackground from '@/components/HeroBackground';
 import OpportunityCard from '@/components/OpportunityCard';
 import SEO from '@/components/SEO';
-import { Search, ArrowRight, ShieldCheck, RefreshCw, Mail, Compass, FileCheck, Send, Loader2 } from 'lucide-react';
+import { Search, ArrowRight, ShieldCheck, Mail, Compass, FileCheck, Send, Loader2 } from 'lucide-react';
 
-function AnimatedStat({ value }) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-40px' });
-  const [display, setDisplay] = useState(value.match(/\d/) ? '0' : value);
-  const match = value.match(/^(\d+)(.*)$/);
-
-  useEffect(() => {
-    if (!inView || !match) return;
-    const target = parseInt(match[1], 10);
-    const suffix = match[2];
-    const controls = animate(0, target, {
-      duration: 1.2,
-      ease: [0.22, 1, 0.36, 1],
-      onUpdate: (v) => setDisplay(`${Math.round(v)}${suffix}`),
-    });
-    return () => controls.stop();
-  }, [inView]);
-
-  return <div ref={ref}>{display}</div>;
-}
+import CatalogError from '@/components/CatalogError';
+import { useCatalog } from '@/hooks/useCatalog';
+import { shortcuts, summarize } from '@/lib/catalog';
 
 function Reveal({ children, delay = 0, className = '' }) {
   return (
@@ -44,64 +27,13 @@ function Reveal({ children, delay = 0, className = '' }) {
 
 export default function Home() {
   const [search, setSearch] = useState('');
-  const [featured, setFeatured] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const { data, isPending: loading, isError, refetch } = useCatalog(true);
+  const { featured, count, countries } = summarize(data || []);
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [newsletterSent, setNewsletterSent] = useState(false);
   const [newsletterLoading, setNewsletterLoading] = useState(false);
   const [newsletterError, setNewsletterError] = useState('');
-  // Real, live counts instead of hardcoded marketing numbers — these used to
-  // say "150+ opportunities / 40+ countries" no matter what was actually
-  // published, which didn't match the real catalog. Defaulting to null
-  // hides the stat (rather than flashing a wrong number) until it loads.
-  const [oppCount, setOppCount] = useState(null);
-  const [countryCount, setCountryCount] = useState(null);
   const navigate = useNavigate();
-
-  useEffect(() => {
-    const loadFeatured = async () => {
-      const { data: featuredResults } = await supabase
-        .from('opportunities')
-        .select('*')
-        .eq('status', 'published')
-        .eq('is_featured', true)
-        .order('created_at', { ascending: false })
-        .limit(4);
-
-      if (!featuredResults || featuredResults.length === 0) {
-        const { data: fallback } = await supabase
-          .from('opportunities')
-          .select('*')
-          .eq('status', 'published')
-          .order('created_at', { ascending: false })
-          .limit(4);
-        setFeatured(fallback || []);
-      } else {
-        setFeatured(featuredResults);
-      }
-      setLoading(false);
-    };
-
-    const loadStats = async () => {
-      const { count } = await supabase
-        .from('opportunities')
-        .select('*', { count: 'exact', head: true })
-        .eq('status', 'published');
-      if (typeof count === 'number') setOppCount(count);
-
-      const { data: countryRows } = await supabase
-        .from('opportunities')
-        .select('country')
-        .eq('status', 'published')
-        .not('country', 'is', null);
-      if (countryRows) {
-        setCountryCount(new Set(countryRows.map((r) => r.country)).size);
-      }
-    };
-
-    loadFeatured().catch(() => setLoading(false));
-    loadStats().catch(() => {});
-  }, []);
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -127,10 +59,8 @@ export default function Home() {
   };
 
   const stats = [
-    { value: oppCount !== null ? `${oppCount}` : '—', label: 'Verified opportunities' },
-    { value: countryCount !== null ? `${countryCount}` : '—', label: 'Countries covered' },
-    { value: 'Weekly', label: 'Updated regularly' },
-    { value: '100%', label: 'Free to browse' },
+    { value: data ? count : '—', label: 'Active opportunities' },
+    { value: data ? countries : '—', label: 'Countries covered' },
   ];
 
   const steps = [
@@ -164,11 +94,11 @@ export default function Home() {
             <div className="relative glass-card rounded-2xl p-2 flex items-center gap-2 shadow-2xl shadow-black/40">
               <Search className="w-5 h-5 text-muted-foreground ml-3 flex-shrink-0" />
               <input
-                type="text"
+                type="text" aria-label="Search opportunities"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search by keyword, country, or field…"
-                className="flex-1 bg-transparent border-0 outline-none text-sm py-2.5 placeholder:text-muted-foreground"
+                className="min-w-0 flex-1 bg-transparent border-0 outline-none text-sm py-2.5 placeholder:text-muted-foreground"
               />
               <button
                 type="submit"
@@ -181,10 +111,10 @@ export default function Home() {
           </form>
 
           <div className="mt-6 flex flex-wrap justify-center gap-3 animate-fade-up" style={{ animationDelay: '0.3s' }}>
-            {['Scholarships', 'Internships', 'Fully Funded', 'Masters', 'PhD'].map((tag) => (
+            {Object.keys(shortcuts).map((tag) => (
               <Link
                 key={tag}
-                to={`/opportunities?q=${encodeURIComponent(tag)}`}
+                to={`/opportunities?${new URLSearchParams([shortcuts[tag]])}`}
                 className="px-4 py-1.5 rounded-full glass-card text-xs font-medium text-muted-foreground hover:text-primary hover:border-primary/30 transition-all"
               >
                 {tag}
@@ -197,11 +127,11 @@ export default function Home() {
       {/* Stats bar */}
       <section className="border-y border-white/5 bg-surface-1">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 gap-6">
             {stats.map((stat, i) => (
               <div key={i} className="text-center">
                 <div className="font-heading text-3xl sm:text-4xl font-bold gradient-text">
-                  <AnimatedStat value={stat.value} />
+                  {stat.value}
                 </div>
                 <div className="text-sm text-muted-foreground mt-1">{stat.label}</div>
               </div>
@@ -216,7 +146,7 @@ export default function Home() {
           <div className="flex items-end justify-between mb-10">
             <div>
               <h2 className="font-heading text-3xl sm:text-4xl font-bold">Trending opportunities</h2>
-              <p className="text-muted-foreground mt-2">Hand-picked listings with deadlines approaching soon.</p>
+              <p className="text-muted-foreground mt-2">Open opportunities, with featured listings first.</p>
             </div>
             <Link to="/opportunities" className="hidden sm:flex items-center gap-2 text-sm font-medium text-primary hover:gap-3 transition-all">
               View all <ArrowRight className="w-4 h-4" />
@@ -224,7 +154,7 @@ export default function Home() {
           </div>
         </Reveal>
 
-        {loading ? (
+        {isError ? <CatalogError retry={refetch} label="opportunities and statistics" /> : loading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {[...Array(4)].map((_, i) => (
               <div key={i} className="h-64 rounded-2xl glass-card animate-pulse" />
@@ -237,7 +167,7 @@ export default function Home() {
             ))}
           </div>
         ) : (
-          <p className="text-muted-foreground text-center py-12">No featured opportunities yet — check back soon.</p>
+          <p className="text-muted-foreground text-center py-12">No active opportunities right now — check back soon.</p>
         )}
 
         <div className="sm:hidden mt-8">

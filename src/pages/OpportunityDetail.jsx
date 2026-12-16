@@ -1,59 +1,29 @@
-﻿import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { supabase } from '@/api/supabaseClient';
-import { useCurrentUser } from '@/hooks/useCurrentUser';
+import CatalogError from '@/components/CatalogError';
+import { useOpportunity, useRelated } from '@/hooks/useCatalog';
 import CountdownBadge, { getDaysUntil, getDeadlineStatus } from '@/components/CountdownBadge';
 import SaveButton from '@/components/SaveButton';
 import OpportunityCard from '@/components/OpportunityCard';
 import SEO from '@/components/SEO';
-import { Building2, MapPin, GraduationCap, Wallet, ExternalLink, CheckCircle2, ArrowLeft, Calendar, Clock, Lock, X, Gift, ListChecks } from 'lucide-react';
+import { Building2, MapPin, GraduationCap, Wallet, ExternalLink, CheckCircle2, ArrowLeft, Calendar, Gift, ListChecks } from 'lucide-react';
 
 export default function OpportunityDetail() {
   const { id } = useParams();
-  const { user } = useCurrentUser();
-  const [opp, setOpp] = useState(null);
-  const [related, setRelated] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [showAuthPrompt, setShowAuthPrompt] = useState(false);
-  const redirectPath = `/opportunities/${id}`;
+  const { data: opp, isPending: loading, isError, refetch } = useOpportunity(id);
+  const relatedQuery = useRelated(opp);
+  const related = relatedQuery.data || [];
 
-  useEffect(() => {
-    setLoading(true);
-    const loadOpportunity = async () => {
-      const { data, error } = await supabase
-        .from('opportunities')
-        .select('*')
-        .eq('id', id)
-        .single();
-
-      if (error || !data) {
-        setLoading(false);
-        return;
-      }
-
-      setOpp(data);
-      setLoading(false);
-
-      if (data.field_of_study) {
-        const { data: relatedResults } = await supabase
-          .from('opportunities')
-          .select('*')
-          .eq('status', 'published')
-          .eq('field_of_study', data.field_of_study)
-          .order('created_at', { ascending: false })
-          .limit(4);
-
-        setRelated((relatedResults || []).filter((r) => r.id !== id).slice(0, 3));
-      }
-    };
-
-    loadOpportunity().catch(() => setLoading(false));
-  }, [id]);
+  if (isError) {
+    return <div className="max-w-4xl mx-auto px-4 py-20">
+      <SEO title="Opportunity unavailable — FullyFundedHub" noindex />
+      <CatalogError retry={refetch} label="this opportunity" />
+    </div>;
+  }
 
   if (loading) {
     return (
       <div className="max-w-4xl mx-auto px-4 py-20">
-        <div className="h-96 rounded-2xl glass-card animate-pulse" />
+        <div role="status" aria-label="Loading opportunity" className="h-96 rounded-2xl glass-card animate-pulse" />
       </div>
     );
   }
@@ -71,17 +41,17 @@ export default function OpportunityDetail() {
   const flagUrl = opp.country_code ? `https://flagcdn.com/w80/${opp.country_code.toLowerCase()}.png` : null;
   const deadlineStatus = getDeadlineStatus(opp.deadline);
   const daysLeft = getDaysUntil(opp.deadline);
-  const pageUrl = typeof window !== 'undefined' ? window.location.href : `https://fullyfundedhub.com/opportunities/${opp.id}`;
+  const pageUrl = `https://fullyfundedhub.com/opportunities/${opp.id}`;
 
   // No official schema.org type exists for "scholarship." For internships, JobPosting is
   // the correct, Google-supported type. For scholarships, we stick to BreadcrumbList only
   // rather than force a mismatched type that could trigger structured-data errors.
-  const jobPostingJsonLd = opp.opportunity_type === 'Internship' ? {
+  const jobPostingJsonLd = opp.opportunity_type === 'Internship' && !(daysLeft < 0) ? {
     '@type': 'JobPosting',
     title: opp.title,
     description: opp.description || `${opp.opportunity_type} at ${opp.organization || 'various organizations'} in ${opp.country || 'multiple countries'}. ${opp.funding_type} funding available.`,
     datePosted: opp.created_at || undefined,
-    validThrough: opp.deadline ? new Date(opp.deadline).toISOString() : undefined,
+    validThrough: opp.deadline ? opp.deadline.slice(0, 10) : undefined,
     employmentType: 'INTERN',
     hiringOrganization: {
       '@type': 'Organization',
@@ -114,31 +84,6 @@ export default function OpportunityDetail() {
   return (
     <div>
       <SEO title={`${opp.title} — FullyFundedHub`} description={opp.description || `${opp.opportunity_type} at ${opp.organization || 'various organizations'} in ${opp.country || 'multiple countries'}. ${opp.funding_type} funding available.`} jsonLd={jsonLd} />
-
-      {showAuthPrompt && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4 animate-fade-in" onClick={() => setShowAuthPrompt(false)}>
-          <div className="glass-card rounded-2xl p-8 max-w-md w-full relative" onClick={(e) => e.stopPropagation()}>
-            <button onClick={() => setShowAuthPrompt(false)} className="absolute top-4 right-4 text-muted-foreground hover:text-foreground transition-colors">
-              <X className="w-5 h-5" />
-            </button>
-            <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-5">
-              <Lock className="w-7 h-7 text-primary" />
-            </div>
-            <h3 className="font-heading text-2xl font-bold text-center">Log in to apply</h3>
-            <p className="text-muted-foreground text-center mt-3 leading-relaxed text-sm">
-              You need a free account to access application links. Log in or sign up — we'll bring you right back to this opportunity.
-            </p>
-            <div className="mt-6 space-y-3">
-              <Link to={`/login?next=${encodeURIComponent(redirectPath)}`} className="block w-full px-5 py-3 bg-primary text-primary-foreground rounded-xl text-sm font-semibold text-center hover:bg-primary/90 transition-all shadow-lg shadow-primary/25">
-                Log in
-              </Link>
-              <Link to={`/register?next=${encodeURIComponent(redirectPath)}`} className="block w-full px-5 py-3 border border-white/15 rounded-xl text-sm font-semibold text-center hover:bg-white/5 transition-all">
-                Create free account
-              </Link>
-            </div>
-          </div>
-        </div>
-      )}
 
       <div className="relative border-b border-white/5 bg-card/30 overflow-hidden">
         <div className="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-primary/10 blur-[100px]" />
@@ -209,7 +154,7 @@ export default function OpportunityDetail() {
                     <Calendar className="w-3.5 h-3.5" /> Application Deadline
                   </div>
                   <p className="font-heading text-2xl font-bold">
-                    {opp.deadline ? new Date(opp.deadline).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : (opp.deadline_note || 'Rolling')}
+                    {opp.deadline ? new Date(opp.deadline.slice(0, 10)).toLocaleDateString('en-US', { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' }) : (opp.deadline_note || 'Rolling')}
                   </p>
                 </div>
                 <div className="text-right">
@@ -234,7 +179,7 @@ export default function OpportunityDetail() {
             )}
 
             {/* BENEFITS — new section */}
-            {opp.benefits && opp.benefits.length > 0 && (
+            {Array.isArray(opp.benefits) && opp.benefits.length > 0 && (
               <div>
                 <h2 className="font-heading text-xl font-bold mb-4 flex items-center gap-2">
                   <Gift className="w-5 h-5 text-primary" /> Benefits
@@ -253,7 +198,7 @@ export default function OpportunityDetail() {
             )}
 
             {/* Eligibility */}
-            {opp.eligibility_criteria && opp.eligibility_criteria.length > 0 && (
+            {Array.isArray(opp.eligibility_criteria) && opp.eligibility_criteria.length > 0 && (
               <div>
                 <h2 className="font-heading text-xl font-bold mb-4">Eligibility Criteria</h2>
                 <ul className="space-y-3">
@@ -268,7 +213,7 @@ export default function OpportunityDetail() {
             )}
 
             {/* APPLICATION STEPS — new section, numbered timeline */}
-            {opp.application_steps && opp.application_steps.length > 0 && (
+            {Array.isArray(opp.application_steps) && opp.application_steps.length > 0 && (
               <div>
                 <h2 className="font-heading text-xl font-bold mb-4 flex items-center gap-2">
                   <ListChecks className="w-5 h-5 text-accent" /> How to Apply
@@ -312,23 +257,17 @@ export default function OpportunityDetail() {
                 <SaveButton opportunityId={opp.id} />
               </div>
 
-              {opp.application_url && (
-                <button
-                  onClick={() => {
-                    if (user) {
-                      window.open(opp.application_url, '_blank', 'noopener,noreferrer');
-                    } else {
-                      setShowAuthPrompt(true);
-                    }
-                  }}
+              {/^https?:\/\//i.test(opp.application_url || '') && (
+                <a
+                  href={opp.application_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 w-full px-5 py-3.5 bg-primary text-primary-foreground rounded-xl text-sm font-semibold hover:bg-primary/90 transition-all shadow-lg shadow-primary/25"
                 >
                   Apply Now <ExternalLink className="w-4 h-4" />
-                </button>
+                </a>
               )}
-              <p className="text-xs text-muted-foreground mt-3 text-center">
-                You'll be redirected to the official application page.
-              </p>
+
 
               <div className="mt-6 pt-6 border-t border-white/5 space-y-3 text-sm">
                 {opp.organization && (
@@ -360,6 +299,7 @@ export default function OpportunityDetail() {
           </div>
         </div>
 
+        {relatedQuery.isError && <CatalogError retry={relatedQuery.refetch} label="related opportunities" />}
         {related.length > 0 && (
           <div className="mt-16">
             <h2 className="font-heading text-2xl font-bold mb-6">Related opportunities</h2>

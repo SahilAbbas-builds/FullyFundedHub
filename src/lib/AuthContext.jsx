@@ -1,7 +1,7 @@
 import React, { createContext, useState, useContext, useEffect } from 'react';
 import { supabase } from '@/api/supabaseClient';
 
-const AuthContext = createContext();
+const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
@@ -13,22 +13,15 @@ export const AuthProvider = ({ children }) => {
   const [appPublicSettings, setAppPublicSettings] = useState(null); // No longer used, kept for compatibility
 
   useEffect(() => {
-    // Check for an existing session on load
-    checkUserAuth();
-
-    // Listen for auth state changes (login, logout, token refresh)
-    const { data: authListener } = supabase.auth.onAuthStateChange(async (event, session) => {
-      if (session?.user) {
-        await loadUserWithRole(session.user);
-      } else {
-        setUser(null);
-        setIsAuthenticated(false);
-      }
-      setIsLoadingAuth(false);
-      setAuthChecked(true);
+    // INITIAL_SESSION also fires on startup. Leave the auth callback before querying profiles.
+    let timer;
+    const { data: authListener } = supabase.auth.onAuthStateChange(() => {
+      clearTimeout(timer);
+      timer = setTimeout(checkUserAuth, 0);
     });
 
     return () => {
+      clearTimeout(timer);
       authListener?.subscription?.unsubscribe();
     };
   }, []);
@@ -46,10 +39,10 @@ export const AuthProvider = ({ children }) => {
     }
 
     setUser({
+      ...authUser.user_metadata,
       id: authUser.id,
       email: authUser.email,
-      role: profile?.role || 'user',
-      ...authUser.user_metadata
+      role: profile?.role || 'user'
     });
     setIsAuthenticated(true);
   };
@@ -64,10 +57,12 @@ export const AuthProvider = ({ children }) => {
       if (session?.user) {
         await loadUserWithRole(session.user);
       } else {
+        setUser(null);
         setIsAuthenticated(false);
       }
     } catch (error) {
       console.error('Auth check failed:', error);
+      setUser(null);
       setAuthError({ type: 'unknown', message: error.message });
       setIsAuthenticated(false);
     } finally {
