@@ -1,41 +1,56 @@
-<div align="center">
-  <h1>🚀 FullyFundedHub</h1>
-  <p><strong>International Scholarship Portal & Modern Full-Stack Web Application</strong></p>
+# FullyFundedHub
 
-  <a href="https://fullyfundedhub.com"><strong>🌐 Live Demo: fullyfundedhub.com</strong></a><br/><br/>
+[Live website](https://fullyfundedhub.com) · [Browse opportunities](https://fullyfundedhub.com/opportunities) · [Operations guide](docs/operations.md)
 
-  <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js" />
-  <img src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite" />
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
-</div>
+FullyFundedHub helps students find scholarships and internships, check deadlines and reach official application pages. The public catalog works without an account. Signed-in students can keep a shortlist in their dashboard.
 
-<br/>
+<img width="942" alt="FullyFundedHub website preview" src="https://github.com/user-attachments/assets/ebb45198-5ec1-4581-8716-30b9bc72a4c4" />
 
-This repository contains the source code for **FullyFundedHub**, a responsive, high-performance online portal detailing international undergraduate, master's, and doctoral scholarship opportunities globally.
+## Product highlights
 
-## 📸 Previews
+- **Discovery** — Search by keyword, country, field, degree or funding. Copy a filtered URL to share a shortlist.
+- **Planning** — Filter by deadline, export an all-day calendar event and see the application provider’s domain before leaving the site.
+- **Publishing** — Editors review opportunities and blog posts. Public queries select published records and keep expired listings separate.
+- **Reliability** — Failed requests offer a retry. A read-only check compares the public catalog with an individual scholarship detail request.
 
-<img width="942" height="418" alt="Screenshot 2026-10-31 135943" src="https://github.com/user-attachments/assets/ebb45198-5ec1-4581-8716-30b9bc72a4c4" />
+## Review evidence
 
+[Verification record](docs/verification.md) · [Provider and deadline checks](docs/application-review.md) · [Access review](docs/access-review.md) · [Release plan](docs/release-plan.md)
 
----
+## Architecture
 
-## 🚀 Features
+| Area | Implementation |
+| --- | --- |
+| Interface | React, React Router, Tailwind CSS and Framer Motion |
+| Data | Supabase, PostgreSQL, TanStack Query |
+| Build | Vite, route-level code splitting and a generated sitemap |
+| Verification | Node test runner, production bundle check and an optional live catalog check |
 
-*   **Global Opportunity Portal:** A centralized platform for students to find and track fully funded international scholarships.
-*   **Modern Frontend:** Blazing fast development server and optimized build processes powered by Vite.
-*   **API Integration:** Configurable environment variables for easy switching between local development and production backend environments.
-*   **Seamless Deployment:** Fully deployed and operational in production.
+## Local development
 
-## 🛠️ Tech Stack
+Use Node.js 24 and npm.
 
-*   **Frontend:** Vite, HTML, CSS, JavaScript
-*   **Backend / API:** Node.js 
-*   **Package Manager:** npm
-
-## 🚀 Installation
-
-1. Clone the repository:
-```bash
-git clone [https://github.com/SahilAbbas-builds/FullyFundedHub.git](https://github.com/SahilAbbas-builds/FullyFundedHub.git)
+```sh
+git clone https://github.com/SahilAbbas-builds/FullyFundedHub.git
 cd FullyFundedHub
+npm ci
+npm test
+```
+
+To run the app, create an ignored `.env.local` with `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` for an authorized project. Vite exposes these values to browsers. Never use a database password, secret key or service role here.
+
+```sh
+npm run dev
+```
+
+## Project map
+
+| Path | Responsibility |
+| --- | --- |
+| [src/pages](src/pages) | Student, editorial and account screens |
+| [src/hooks/useCatalog.js](src/hooks/useCatalog.js) | Published catalog, related listings and detail queries |
+| [src/lib](src/lib) | Matching, calendar export, auth and date handling |
+| [scripts](scripts) | Read-only diagnostics and sitemap generation |
+| [tests](tests) | Regression tests that run without database access |
+
+This is the development repository. Its review branches are independent of the original production deployment. A pull request does not authorize a release.
