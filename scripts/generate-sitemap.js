@@ -11,24 +11,13 @@
 // runs before every `npm run build` and the fresh file gets copied into
 // dist/ by Vite's static `public/` copy step.
 
-import { createClient } from '@supabase/supabase-js';
-import { loadEnv as loadViteEnv } from 'vite';
+import { publicClient, publishedPages } from './public-client.js';
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SITE_URL = 'https://fullyfundedhub.com';
-
-function loadEnv() {
-  const env = loadViteEnv('production', path.resolve(__dirname, '..'), 'VITE_SUPABASE_');
-  const url = env.VITE_SUPABASE_URL?.trim();
-  const key = env.VITE_SUPABASE_PUBLISHABLE_KEY?.trim();
-  if (!url || !key?.startsWith('sb_publishable_') || !/^https:\/\//.test(url)) {
-    throw new Error('Set VITE_SUPABASE_URL (HTTPS) and VITE_SUPABASE_PUBLISHABLE_KEY (publishable only).');
-  }
-  return { url, key };
-}
 
 function xmlEscape(str) {
   return String(str).replace(/[<>&'"]/g, (c) => ({
@@ -45,7 +34,7 @@ function urlEntry(loc, { priority, lastmod } = {}) {
 }
 
 async function main() {
-  const { url, key } = loadEnv();
+  const client = publicClient();
 
   const staticUrls = [
     { loc: `${SITE_URL}/`, priority: '1.0' },
@@ -62,39 +51,30 @@ async function main() {
 
   let dynamicUrls = [];
 
-    try {
-      const supabase = createClient(url, key, { global: { fetch: (input, init) => fetch(input, { ...init, signal: AbortSignal.timeout(8000) }) } });
+  try {
+    const [opportunities, posts] = await Promise.all([
+      publishedPages(client, 'opportunities', 'id,updated_at,created_at'),
+      publishedPages(client, 'blog_posts', 'id,updated_at,created_at'),
+    ]);
+    if (!opportunities.length) throw new Error('No visible opportunities');
+    dynamicUrls = [
+      ...(opportunities || []).map((o) => ({
+        loc: `${SITE_URL}/opportunities/${o.id}`,
+        priority: '0.85',
+        lastmod: (o.updated_at || o.created_at || '').slice(0, 10) || undefined,
+      })),
+      ...(posts || []).map((p) => ({
+        loc: `${SITE_URL}/blog/${p.id}`,
+        priority: '0.6',
+        lastmod: (p.updated_at || p.created_at || '').slice(0, 10) || undefined,
+      })),
+    ];
 
-      const { data: opportunities, error: oppErr } = await supabase
-        .from('opportunities')
-        .select('id, updated_at, created_at')
-        .eq('status', 'published');
-      if (oppErr) throw oppErr;
-
-      const { data: posts, error: postErr } = await supabase
-        .from('blog_posts')
-        .select('id, updated_at, created_at')
-        .eq('published', true);
-      if (postErr) throw postErr;
-
-      dynamicUrls = [
-        ...(opportunities || []).map((o) => ({
-          loc: `${SITE_URL}/opportunities/${o.id}`,
-          priority: '0.85',
-          lastmod: (o.updated_at || o.created_at || '').slice(0, 10) || undefined,
-        })),
-        ...(posts || []).map((p) => ({
-          loc: `${SITE_URL}/blog/${p.id}`,
-          priority: '0.6',
-          lastmod: (p.updated_at || p.created_at || '').slice(0, 10) || undefined,
-        })),
-      ];
-
-      console.log(`[generate-sitemap] Included ${opportunities?.length ?? 0} opportunities and ${posts?.length ?? 0} blog posts.`);
-    } catch {
-      console.warn('[generate-sitemap] Fetch failed. Keeping existing sitemap.');
-      return;
-    }
+    console.log(`[generate-sitemap] Included ${opportunities?.length ?? 0} opportunities and ${posts?.length ?? 0} blog posts.`);
+  } catch {
+    console.warn('[generate-sitemap] Fetch failed. Keeping existing sitemap.');
+    return;
+  }
 
   const allUrls = [...staticUrls, ...dynamicUrls];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${allUrls.map((u) => urlEntry(u.loc, u)).join('')}</urlset>\n`;

@@ -96,7 +96,7 @@ export default function OpportunityCard({ opportunity }) {
           <div className="flex items-center gap-3 text-xs text-muted-foreground flex-wrap">
             {flagUrl && (
               <span className="flex items-center gap-1.5">
-                <img src={flagUrl} alt={opportunity.country} className="w-5 h-3.5 rounded-sm object-cover" />
+                <img loading="lazy" decoding="async" src={flagUrl} alt={opportunity.country} className="w-5 h-3.5 rounded-sm object-cover" />
                 {opportunity.country}
               </span>
             )}

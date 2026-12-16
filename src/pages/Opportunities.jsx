@@ -1,6 +1,7 @@
 ﻿import { useState, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import CatalogError from '@/components/CatalogError';
+import { inWindow, windows } from '@/lib/deadlines';
 import { useCatalog } from '@/hooks/useCatalog';
 import { byDeadline, daysUntil, filterKeys, matches } from '@/lib/catalog';
 import OpportunityCard from '@/components/OpportunityCard';
@@ -19,7 +20,8 @@ export default function Opportunities() {
   const filters = useMemo(() => Object.fromEntries(
     filterKeys.map(key => [key, searchParams.get(key) || ''])
   ), [searchParams]);
-  const [sortByDeadline, setSortByDeadline] = useState(true);
+  const sortByDeadline = searchParams.get('sort') !== 'latest';
+  const due = windows.find(([key]) => key === searchParams.get('due'))?.[0] || '';
   const [showFilters, setShowFilters] = useState(false);
 
   const countries = useMemo(() => {
@@ -33,13 +35,13 @@ export default function Opportunities() {
   const { activeListings, expiredListings } = useMemo(() => {
     const activeListings = [];
     const expiredListings = [];
-    const sorted = opportunities.filter(row => matches(row, filters, search));
+    const sorted = opportunities.filter(row => inWindow(row.deadline, due) && matches(row, filters, search));
     sorted.sort(sortByDeadline ? byDeadline : (a, b) => (b.created_at || '').localeCompare(a.created_at || ''));
     for (const row of sorted) {
       (daysUntil(row.deadline) < 0 ? expiredListings : activeListings).push(row);
     }
     return { activeListings, expiredListings };
-  }, [opportunities, filters, search, sortByDeadline]);
+  }, [opportunities, filters, search, sortByDeadline, due]);
 
   const updateFilter = (key, value) => {
     const next = new URLSearchParams(searchParams);
@@ -49,11 +51,11 @@ export default function Opportunities() {
   };
 
   const clearFilters = () => setSearchParams({});
-  const hasActiveFilters = Object.values(filters).some(Boolean) || search;
+  const hasActiveFilters = Object.values(filters).some(Boolean) || search || due;
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-      <SEO title="All Scholarships & Internships — FullyFundedHub" description="Search and filter manually verified, fully funded scholarships and internships by country, degree level, and field of study. Undergraduate to PhD, worldwide." />
+      <SEO title="All Scholarships & Internships — FullyFundedHub" description="Search and filter verified scholarships and internships by country, degree level, and field of study. Undergraduate to PhD, worldwide." />
 
       <div className="mb-8">
         <h1 className="font-heading text-4xl font-bold">All Opportunities</h1>
@@ -82,11 +84,26 @@ export default function Opportunities() {
           <input
             type="checkbox"
             checked={sortByDeadline}
-            onChange={(e) => setSortByDeadline(e.target.checked)}
+            onChange={(e) => updateFilter('sort', e.target.checked ? '' : 'latest')}
             className="accent-primary"
           />
           Deadline (soonest)
         </label>
+      </div>
+
+      <div role="group" aria-label="Deadline window" className="mb-7 flex flex-wrap items-center gap-2">
+        <span className="mr-2 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground">
+          <Clock size={16} /> Deadline
+        </span>
+        {windows.map(([key, label]) => (
+          <button type="button" key={key} aria-pressed={due === key}
+            onClick={() => updateFilter('due', key)}
+            className={`rounded-full border px-4 py-2 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-primary ${due === key
+              ? 'border-primary/40 bg-primary/15 text-primary'
+              : 'border-white/10 text-muted-foreground hover:border-primary/40 hover:text-foreground'}`}>
+            {label}
+          </button>
+        ))}
       </div>
 
       <div className="flex flex-col sm:flex-row gap-6">
@@ -191,14 +208,14 @@ function PillSelect({ options, value, onChange }) {
   return (
     <div className="flex flex-wrap gap-1.5">
       <button
-        onClick={() => onChange('')}
+        aria-pressed={!value} onClick={() => onChange('')}
         className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${!value ? 'bg-primary text-primary-foreground' : 'bg-background/40 text-muted-foreground hover:text-foreground border border-white/10'}`}
       >
         All
       </button>
       {options.map((opt) => (
         <button
-          key={opt}
+          key={opt} aria-pressed={value === opt}
           onClick={() => onChange(opt === value ? '' : opt)}
           className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${value === opt ? 'bg-primary text-primary-foreground' : 'bg-background/40 text-muted-foreground hover:text-foreground border border-white/10'}`}
         >

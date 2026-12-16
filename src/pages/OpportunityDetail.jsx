@@ -1,4 +1,6 @@
 import { useParams, Link } from 'react-router-dom';
+import DeadlineTools from '@/components/DeadlineTools';
+import { applicationLink } from '@/lib/deadlines';
 import CatalogError from '@/components/CatalogError';
 import { useOpportunity, useRelated } from '@/hooks/useCatalog';
 import CountdownBadge, { getDaysUntil, getDeadlineStatus } from '@/components/CountdownBadge';
@@ -41,6 +43,7 @@ export default function OpportunityDetail() {
   const flagUrl = opp.country_code ? `https://flagcdn.com/w80/${opp.country_code.toLowerCase()}.png` : null;
   const deadlineStatus = getDeadlineStatus(opp.deadline);
   const daysLeft = getDaysUntil(opp.deadline);
+  const official = applicationLink(opp.application_url);
   const pageUrl = `https://fullyfundedhub.com/opportunities/${opp.id}`;
 
   // No official schema.org type exists for "scholarship." For internships, JobPosting is
@@ -61,10 +64,6 @@ export default function OpportunityDetail() {
       '@type': 'Place',
       address: { '@type': 'PostalAddress', addressCountry: opp.country },
     } : undefined,
-    baseSalary: opp.funding_amount ? {
-      '@type': 'MonetaryAmount',
-      name: opp.funding_amount,
-    } : undefined,
     directApply: false,
   } : null;
 
@@ -83,7 +82,7 @@ export default function OpportunityDetail() {
 
   return (
     <div>
-      <SEO title={`${opp.title} — FullyFundedHub`} description={opp.description || `${opp.opportunity_type} at ${opp.organization || 'various organizations'} in ${opp.country || 'multiple countries'}. ${opp.funding_type} funding available.`} jsonLd={jsonLd} />
+      <SEO title={`${opp.title} — FullyFundedHub`} description={opp.description?.trim().replace(/\s+/g, ' ').slice(0, 160) || `${opp.opportunity_type} at ${opp.organization || 'various organizations'} in ${opp.country || 'multiple countries'}. ${opp.funding_type} funding available.`} jsonLd={jsonLd} />
 
       <div className="relative border-b border-white/5 bg-card/30 overflow-hidden">
         <div className="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-primary/10 blur-[100px]" />
@@ -142,7 +141,7 @@ export default function OpportunityDetail() {
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <div className="lg:col-span-2 space-y-8">
+          <div className="lg:col-span-2 min-w-0 break-words space-y-8">
             <div className={`glass-card rounded-2xl p-6 border-l-4 ${
               deadlineStatus.tone === 'urgent' ? 'border-l-destructive' :
               deadlineStatus.tone === 'approaching' ? 'border-l-amber-500' :
@@ -169,6 +168,7 @@ export default function OpportunityDetail() {
                   )}
                 </div>
               </div>
+              <DeadlineTools key={opp.id} opportunity={opp} url={pageUrl} />
             </div>
 
             {opp.description && (
@@ -250,16 +250,16 @@ export default function OpportunityDetail() {
             )}
           </div>
 
-          <div className="space-y-4">
+          <div className="min-w-0 break-words space-y-4">
             <div className="glass-card rounded-2xl p-6 lg:sticky lg:top-20">
               <div className="flex items-center justify-between mb-4">
                 <CountdownBadge deadline={opp.deadline} deadlineNote={opp.deadline_note} />
                 <SaveButton opportunityId={opp.id} />
               </div>
 
-              {/^https?:\/\//i.test(opp.application_url || '') && (
+              {official && (
                 <a
-                  href={opp.application_url}
+                  href={official.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 w-full px-5 py-3.5 bg-primary text-primary-foreground rounded-xl text-sm font-semibold hover:bg-primary/90 transition-all shadow-lg shadow-primary/25"
@@ -267,7 +267,9 @@ export default function OpportunityDetail() {
                   Apply Now <ExternalLink className="w-4 h-4" />
                 </a>
               )}
-
+              {official && <p className="mt-2 break-all text-center text-xs text-muted-foreground">
+                Opens {official.hostname}
+              </p>}
 
               <div className="mt-6 pt-6 border-t border-white/5 space-y-3 text-sm">
                 {opp.organization && (

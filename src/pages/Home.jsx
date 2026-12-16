@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+﻿import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { supabase } from '@/api/supabaseClient';
@@ -28,7 +28,7 @@ function Reveal({ children, delay = 0, className = '' }) {
 export default function Home() {
   const [search, setSearch] = useState('');
   const { data, isPending: loading, isError, refetch } = useCatalog(true);
-  const { featured, count, countries } = summarize(data || []);
+  const { featured, count, countries } = useMemo(() => summarize(data || []), [data]);
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [newsletterSent, setNewsletterSent] = useState(false);
   const [newsletterLoading, setNewsletterLoading] = useState(false);

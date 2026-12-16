@@ -20,6 +20,7 @@ const normalize = value => String(value ?? '').trim().toLowerCase();
 
 export function matches(row, filters, search) {
   if (filterKeys.some(key => filters[key] && normalize(row[key]) !== normalize(filters[key]))) return false;
+  if (!normalize(search)) return true;
   const words = [row.title, row.organization, row.description, ...filterKeys.map(key => row[key])];
   for (const [label, [key, value]] of Object.entries(shortcuts)) {
     if (normalize(row[key]) === normalize(value)) words.push(label);
