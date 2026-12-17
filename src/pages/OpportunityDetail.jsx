@@ -1,3 +1,4 @@
+﻿import { fundingLabel } from '@/lib/catalog';
 import { useParams, Link } from 'react-router-dom';
 import DeadlineTools from '@/components/DeadlineTools';
 import { applicationLink } from '@/lib/deadlines';
@@ -52,7 +53,7 @@ export default function OpportunityDetail() {
   const jobPostingJsonLd = opp.opportunity_type === 'Internship' && !(daysLeft < 0) ? {
     '@type': 'JobPosting',
     title: opp.title,
-    description: opp.description || `${opp.opportunity_type} at ${opp.organization || 'various organizations'} in ${opp.country || 'multiple countries'}. ${opp.funding_type} funding available.`,
+    description: opp.description || `${opp.opportunity_type} at ${opp.organization || 'various organizations'} in ${opp.country || 'multiple countries'}. ${fundingLabel(opp)}.`,
     datePosted: opp.created_at || undefined,
     validThrough: opp.deadline ? opp.deadline.slice(0, 10) : undefined,
     employmentType: 'INTERN',
@@ -82,7 +83,7 @@ export default function OpportunityDetail() {
 
   return (
     <div>
-      <SEO title={`${opp.title} — FullyFundedHub`} description={opp.description?.trim().replace(/\s+/g, ' ').slice(0, 160) || `${opp.opportunity_type} at ${opp.organization || 'various organizations'} in ${opp.country || 'multiple countries'}. ${opp.funding_type} funding available.`} jsonLd={jsonLd} />
+      <SEO title={`${opp.title} — FullyFundedHub`} description={opp.description?.trim().replace(/\s+/g, ' ').slice(0, 160) || `${opp.opportunity_type} at ${opp.organization || 'various organizations'} in ${opp.country || 'multiple countries'}. ${fundingLabel(opp)}.`} jsonLd={jsonLd} />
 
       <div className="relative border-b border-white/5 bg-card/30 overflow-hidden">
         <div className="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-primary/10 blur-[100px]" />
@@ -99,7 +100,7 @@ export default function OpportunityDetail() {
                 }`}>{opp.opportunity_type}</span>
                 <span className={`px-3 py-1 rounded-full text-xs font-semibold border ${
                   opp.funding_type === 'Full' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30' : 'bg-amber-500/10 text-amber-400 border-amber-500/30'
-                }`}>{opp.funding_type} Funding</span>
+                }`}>{fundingLabel(opp)}</span>
                 {opp.is_featured && (
                   <span className="px-3 py-1 rounded-full text-xs font-semibold border bg-primary/15 text-primary border-primary/30">★ Featured</span>
                 )}
@@ -177,7 +178,15 @@ export default function OpportunityDetail() {
             {opp.description && (
               <div>
                 <h2 className="font-heading text-xl font-bold mb-3">Overview</h2>
-                <p className="text-muted-foreground leading-relaxed whitespace-pre-line">{opp.description}</p>
+                <div className="text-muted-foreground leading-relaxed whitespace-pre-line [overflow-wrap:anywhere]">
+                  {opp.description.split('\n').map((line, index) => {
+                    const url = applicationLink(line);
+                    return url?.protocol === 'https:' && !/\s/.test(line)
+                      ? <a key={index} className="block underline text-primary" href={url.href}
+                          target="_blank" rel="noopener noreferrer">{line}</a>
+                      : <span key={index}>{index > 0 && '\n'}{line}</span>;
+                  })}
+                </div>
               </div>
             )}
 
@@ -245,7 +254,7 @@ export default function OpportunityDetail() {
                 <div className="glass-card rounded-xl p-5 flex items-start gap-3">
                   <Wallet className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-semibold">{opp.funding_type} Funding</p>
+                    <p className="font-semibold">{fundingLabel(opp)}</p>
                     <p className="text-sm text-muted-foreground mt-1">{opp.funding_amount}</p>
                   </div>
                 </div>

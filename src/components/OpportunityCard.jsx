@@ -1,4 +1,5 @@
-﻿import { Link } from 'react-router-dom';
+﻿import { fundingLabel } from '@/lib/catalog';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Building2, GraduationCap } from 'lucide-react';
 import CountdownBadge from '@/components/CountdownBadge';
@@ -76,7 +77,7 @@ export default function OpportunityCard({ opportunity }) {
                   ? 'bg-accent/10 text-violet-300 border-accent/25'
                   : 'bg-amber-500/10 text-amber-400 border-amber-500/30'
               }`}>
-                {opportunity.funding_type} Funding
+                {fundingLabel(opportunity)}
               </span>
             </div>
             <SaveButton className="relative z-10 shrink-0" opportunityId={opportunity.id} />

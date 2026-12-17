@@ -10,7 +10,7 @@ import SEO from '@/components/SEO';
 import { Search, SlidersHorizontal, X, Inbox, Clock } from 'lucide-react';
 
 const DEGREE_LEVELS = ['Undergraduate', 'Masters', 'PhD', 'All Levels'];
-const FUNDING_TYPES = ['Full', 'Partial'];
+const FUNDING_TYPES = ['Full', 'Full tuition', 'Partial', 'Need-based financial aid'];
 const OPP_TYPES = ['Scholarship', 'Internship'];
 
 export default function Opportunities() {

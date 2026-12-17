@@ -21,4 +21,17 @@ order by table_name,grantee,column_name,privilege_type;
 select tablename,policyname,permissive,roles,cmd,qual,with_check
 from pg_policies where schemaname='public'
 order by tablename,cmd,policyname;
+-- Structural metadata only. Avoid exporting default expressions or row values.
+select column_name, data_type, udt_name, is_nullable, character_maximum_length,
+       is_identity, is_generated, column_default is not null as has_default
+from information_schema.columns
+where table_schema='public' and table_name='opportunities'
+order by ordinal_position;
+
+select indexrelid::regclass as index_name, indisprimary, indisunique,
+       indpred is not null as is_partial, indkey as column_numbers
+from pg_index where indrelid=to_regclass('public.opportunities') and indisunique;
+
+select tgname, tgenabled from pg_trigger
+where tgrelid=to_regclass('public.opportunities') and not tgisinternal;
 rollback;
