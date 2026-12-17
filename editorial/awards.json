@@ -23,14 +23,15 @@
       "stipend": "Monthly during active study, amount unspecified",
       "other": "Study permit and KITAS sponsorship, BIPA, Indonesian health insurance and CGK pickup. Excludes passport, flights and medical checks."
     },
-    "funding": "Comprehensive",
+    "funding": "Full tuition",
     "application_url": "https://apply.nusaputra.ac.id/apply?code=GENUSIAN",
     "sources": [
       "https://admission.nusaputra.ac.id/en/international-undergraduate-scholarship",
       "https://admission.nusaputra.ac.id/en/international-students",
       "https://admission.nusaputra.ac.id/en/tuition-fees-international"
     ],
-    "hold": null
+    "hold": null,
+    "exclusions": "Passport, flights, medical checks and any housing shortfall."
   },
   {
     "key": "boarding",
@@ -56,14 +57,15 @@
       "stipend": "Monthly during active study, amount unspecified",
       "other": "Study permit and KITAS sponsorship, BIPA, Indonesian health insurance and CGK pickup. Excludes passport, flights and medical checks. Islamic studies and leadership mentoring."
     },
-    "funding": "Comprehensive",
+    "funding": "Fully funded",
     "application_url": "https://apply.nusaputra.ac.id/apply?code=ISLAMIC",
     "sources": [
       "https://admission.nusaputra.ac.id/en/international-undergraduate-scholarship",
       "https://admission.nusaputra.ac.id/en/international-students",
       "https://admission.nusaputra.ac.id/en/tuition-fees-international"
     ],
-    "hold": null
+    "hold": null,
+    "exclusions": "Passport, flights and medical checks."
   },
   {
     "key": "berlian",
@@ -89,14 +91,15 @@
       "stipend": "Excluded",
       "other": "BIPA, CGK pickup, mentoring and orientation. Passport, flights, visa and insurance excluded."
     },
-    "funding": "Partial",
+    "funding": "Full tuition",
     "application_url": "https://apply.nusaputra.ac.id/apply?code=BERLIAN",
     "sources": [
       "https://admission.nusaputra.ac.id/en/international-undergraduate-scholarship",
       "https://admission.nusaputra.ac.id/en/international-students",
       "https://admission.nusaputra.ac.id/en/tuition-fees-international"
     ],
-    "hold": null
+    "hold": null,
+    "exclusions": "Passport, flights, living allowance, visa fees, housing and insurance."
   },
   {
     "key": "umy",
@@ -130,7 +133,8 @@
       "https://internationaladmissions.umy.ac.id/entry-requirements-2025/",
       "https://internationaladmissions.umy.ac.id/tuition-fee/"
     ],
-    "hold": "Confirm 2027 rules, fees and country eligibility."
+    "hold": "Confirm 2027 rules, fees and country eligibility.",
+    "exclusions": "No guaranteed full ride. Costs outside the documented award remain with the student."
   },
   {
     "key": "achievement",
@@ -156,14 +160,15 @@
       "stipend": "Excluded",
       "other": "No additional benefits verified"
     },
-    "funding": "Partial",
+    "funding": "Partial funding",
     "application_url": "https://apply.constructor.university/",
     "sources": [
       "https://constructor.university/scholarships",
       "https://constructor.university/admission-aid/application-information-undergraduate",
       "https://constructor.university/programs/undergraduate-education/faq-undergraduate-study"
     ],
-    "hold": null
+    "hold": null,
+    "exclusions": "Living expenses."
   },
   {
     "key": "pond",
@@ -189,14 +194,15 @@
       "stipend": "Excluded",
       "other": "May combine with Academic Achievement."
     },
-    "funding": "Partial",
+    "funding": "Partial funding",
     "application_url": "https://apply.constructor.university/",
     "sources": [
       "https://constructor.university/scholarships",
       "https://constructor.university/admission-aid/application-information-undergraduate",
       "https://constructor.university/programs/undergraduate-education/faq-undergraduate-study"
     ],
-    "hold": null
+    "hold": null,
+    "exclusions": "Living expenses."
   },
   {
     "key": "cuhksz",
@@ -232,7 +238,8 @@
       "https://intladmissions.cuhk.edu.cn/en/page/54",
       "https://intladmissions.cuhk.edu.cn/en/taxonomy/term/151"
     ],
-    "hold": "Confirm fee and citizenship conditions."
+    "hold": "Confirm fee and citizenship conditions.",
+    "exclusions": "No guaranteed full ride. Costs outside the documented award remain with the student."
   },
   {
     "key": "distinguished",
@@ -258,7 +265,7 @@
       "stipend": "No stipend specified",
       "other": "No additional benefits verified"
     },
-    "funding": "Partial",
+    "funding": "Full tuition",
     "application_url": "https://apply.aubg.edu/apply/",
     "sources": [
       "https://www.aubg.edu/admissions/bachelors/cost-aid/scholarships/",
@@ -267,7 +274,8 @@
       "https://www.aubg.edu/academics/bachelor-degrees/computer-science/",
       "https://www.aubg.edu/admissions/bachelors/cost-aid/scholarships/full-scholarships-available/"
     ],
-    "hold": null
+    "hold": null,
+    "exclusions": "No guaranteed full ride. Costs outside the documented award remain with the student."
   },
   {
     "key": "aubg-funded",
@@ -293,7 +301,7 @@
       "stipend": "No stipend specified",
       "other": "No additional benefits verified"
     },
-    "funding": "Partial",
+    "funding": "Partial funding",
     "application_url": "https://apply.aubg.edu/apply/",
     "sources": [
       "https://www.aubg.edu/admissions/bachelors/cost-aid/scholarships/",
@@ -301,7 +309,8 @@
       "https://www.aubg.edu/admissions/bachelors/how-to-apply/",
       "https://www.aubg.edu/academics/bachelor-degrees/computer-science/"
     ],
-    "hold": null
+    "hold": null,
+    "exclusions": "No guaranteed full ride. Costs outside the documented award remain with the student."
   },
   {
     "key": "victoria",
@@ -327,7 +336,7 @@
       "stipend": "No stipend specified",
       "other": "No additional benefits verified"
     },
-    "funding": "Partial",
+    "funding": "Partial funding",
     "application_url": "https://apply.aubg.edu/apply/",
     "sources": [
       "https://www.aubg.edu/admissions/bachelors/cost-aid/scholarships/",
@@ -335,7 +344,8 @@
       "https://www.aubg.edu/admissions/bachelors/how-to-apply/",
       "https://www.aubg.edu/academics/bachelor-degrees/computer-science/"
     ],
-    "hold": null
+    "hold": null,
+    "exclusions": "No guaranteed full ride. Costs outside the documented award remain with the student."
   },
   {
     "key": "courage",
@@ -361,7 +371,7 @@
       "stipend": "No stipend specified",
       "other": "No additional benefits verified"
     },
-    "funding": "Partial",
+    "funding": "Partial funding",
     "application_url": "https://apply.aubg.edu/apply/",
     "sources": [
       "https://www.aubg.edu/admissions/bachelors/cost-aid/scholarships/",
@@ -369,7 +379,8 @@
       "https://www.aubg.edu/admissions/bachelors/how-to-apply/",
       "https://www.aubg.edu/academics/bachelor-degrees/computer-science/"
     ],
-    "hold": null
+    "hold": null,
+    "exclusions": "No guaranteed full ride. Costs outside the documented award remain with the student."
   },
   {
     "key": "ubb",
@@ -395,7 +406,7 @@
       "stipend": "No stipend specified",
       "other": "No additional benefits verified"
     },
-    "funding": "Partial",
+    "funding": "Partial funding",
     "application_url": "https://apply.aubg.edu/apply/",
     "sources": [
       "https://www.aubg.edu/admissions/bachelors/cost-aid/scholarships/",
@@ -403,7 +414,8 @@
       "https://www.aubg.edu/admissions/bachelors/how-to-apply/",
       "https://www.aubg.edu/academics/bachelor-degrees/computer-science/"
     ],
-    "hold": null
+    "hold": null,
+    "exclusions": "No guaranteed full ride. Costs outside the documented award remain with the student."
   },
   {
     "key": "rakovski",
@@ -429,7 +441,7 @@
       "stipend": "No stipend specified",
       "other": "No additional benefits verified"
     },
-    "funding": "Partial",
+    "funding": "Partial funding",
     "application_url": "https://apply.aubg.edu/apply/",
     "sources": [
       "https://www.aubg.edu/admissions/bachelors/cost-aid/scholarships/",
@@ -437,7 +449,8 @@
       "https://www.aubg.edu/admissions/bachelors/how-to-apply/",
       "https://www.aubg.edu/academics/bachelor-degrees/computer-science/"
     ],
-    "hold": null
+    "hold": null,
+    "exclusions": "No guaranteed full ride. Costs outside the documented award remain with the student."
   },
   {
     "key": "metcalf",
@@ -463,7 +476,7 @@
       "stipend": "No stipend specified",
       "other": "No additional benefits verified"
     },
-    "funding": "Partial",
+    "funding": "Partial funding",
     "application_url": "https://apply.aubg.edu/apply/",
     "sources": [
       "https://www.aubg.edu/admissions/bachelors/cost-aid/scholarships/",
@@ -471,7 +484,8 @@
       "https://www.aubg.edu/admissions/bachelors/how-to-apply/",
       "https://www.aubg.edu/academics/bachelor-degrees/computer-science/"
     ],
-    "hold": null
+    "hold": null,
+    "exclusions": "No guaranteed full ride. Costs outside the documented award remain with the student."
   },
   {
     "key": "kasterlieva",
@@ -497,7 +511,7 @@
       "stipend": "No stipend specified",
       "other": "No additional benefits verified"
     },
-    "funding": "Partial",
+    "funding": "Partial funding",
     "application_url": "https://apply.aubg.edu/apply/",
     "sources": [
       "https://www.aubg.edu/admissions/bachelors/cost-aid/scholarships/",
@@ -505,7 +519,8 @@
       "https://www.aubg.edu/admissions/bachelors/how-to-apply/",
       "https://www.aubg.edu/academics/bachelor-degrees/computer-science/"
     ],
-    "hold": null
+    "hold": null,
+    "exclusions": "No guaranteed full ride. Costs outside the documented award remain with the student."
   },
   {
     "key": "blacksea",
@@ -531,7 +546,7 @@
       "stipend": "No stipend specified",
       "other": "No additional benefits verified"
     },
-    "funding": "Partial",
+    "funding": "Partial funding",
     "application_url": "https://apply.aubg.edu/apply/",
     "sources": [
       "https://www.aubg.edu/admissions/bachelors/cost-aid/scholarships/",
@@ -539,7 +554,8 @@
       "https://www.aubg.edu/admissions/bachelors/how-to-apply/",
       "https://www.aubg.edu/academics/bachelor-degrees/computer-science/"
     ],
-    "hold": null
+    "hold": null,
+    "exclusions": "No guaranteed full ride. Costs outside the documented award remain with the student."
   },
   {
     "key": "albanian",
@@ -565,7 +581,7 @@
       "stipend": "No stipend specified",
       "other": "No additional benefits verified"
     },
-    "funding": "Partial",
+    "funding": "Partial funding",
     "application_url": "https://apply.aubg.edu/apply/",
     "sources": [
       "https://www.aubg.edu/admissions/bachelors/cost-aid/scholarships/",
@@ -573,7 +589,8 @@
       "https://www.aubg.edu/admissions/bachelors/how-to-apply/",
       "https://www.aubg.edu/academics/bachelor-degrees/computer-science/"
     ],
-    "hold": null
+    "hold": null,
+    "exclusions": "No guaranteed full ride. Costs outside the documented award remain with the student."
   },
   {
     "key": "bcs",
@@ -599,7 +616,7 @@
       "stipend": "None",
       "other": "No cash alternative. Do not add awards together."
     },
-    "funding": "Partial",
+    "funding": "Partial funding",
     "application_url": "https://form.fillout.com/t/m94TL43j9Kus",
     "sources": [
       "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
@@ -608,7 +625,8 @@
       "https://www.ucas.com/applying/applying-to-university/filling-in-your-ucas-application",
       "https://www.bristol.ac.uk/study/undergraduate/2027/computer-science/bsc-computer-science/"
     ],
-    "hold": null
+    "hold": null,
+    "exclusions": "No cash alternative, housing or stipend."
   },
   {
     "key": "bio",
@@ -634,7 +652,7 @@
       "stipend": "None",
       "other": "No cash alternative. Do not add awards together."
     },
-    "funding": "Partial",
+    "funding": "Partial funding",
     "application_url": "https://form.fillout.com/t/m94TL43j9Kus",
     "sources": [
       "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
@@ -643,7 +661,8 @@
       "https://www.ucas.com/applying/applying-to-university/filling-in-your-ucas-application",
       "https://www.bristol.ac.uk/study/undergraduate/2027/biological-sciences/bsc-biology/"
     ],
-    "hold": null
+    "hold": null,
+    "exclusions": "No cash alternative, housing or stipend."
   },
   {
     "key": "bu1",
@@ -669,7 +688,7 @@
       "stipend": "None",
       "other": "No cash alternative. Do not add awards together."
     },
-    "funding": "Partial",
+    "funding": "Partial funding",
     "application_url": "https://form.fillout.com/t/m94TL43j9Kus",
     "sources": [
       "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
@@ -678,7 +697,8 @@
       "https://www.ucas.com/applying/applying-to-university/filling-in-your-ucas-application",
       "https://www.bristol.ac.uk/study/undergraduate/2027/chemistry/bsc-chemistry/"
     ],
-    "hold": null
+    "hold": null,
+    "exclusions": "No cash alternative, housing or stipend."
   },
   {
     "key": "bu2",
@@ -704,7 +724,7 @@
       "stipend": "None",
       "other": "No cash alternative. Do not add awards together."
     },
-    "funding": "Partial",
+    "funding": "Partial funding",
     "application_url": "https://form.fillout.com/t/m94TL43j9Kus",
     "sources": [
       "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
@@ -713,7 +733,8 @@
       "https://www.ucas.com/applying/applying-to-university/filling-in-your-ucas-application",
       "https://www.bristol.ac.uk/study/undergraduate/2027/economics/bsc-economics/"
     ],
-    "hold": null
+    "hold": null,
+    "exclusions": "No cash alternative, housing or stipend."
   },
   {
     "key": "bu4",
@@ -739,7 +760,7 @@
       "stipend": "None",
       "other": "No cash alternative. Do not add awards together."
     },
-    "funding": "Partial",
+    "funding": "Partial funding",
     "application_url": "https://form.fillout.com/t/m94TL43j9Kus",
     "sources": [
       "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
@@ -748,7 +769,8 @@
       "https://www.ucas.com/applying/applying-to-university/filling-in-your-ucas-application",
       "https://www.bristol.ac.uk/study/undergraduate/2027/law/llb-law/"
     ],
-    "hold": null
+    "hold": null,
+    "exclusions": "No cash alternative, housing or stipend."
   },
   {
     "key": "bu5",
@@ -774,7 +796,7 @@
       "stipend": "None",
       "other": "No cash alternative. Do not add awards together."
     },
-    "funding": "Partial",
+    "funding": "Partial funding",
     "application_url": "https://form.fillout.com/t/m94TL43j9Kus",
     "sources": [
       "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
@@ -783,7 +805,8 @@
       "https://www.ucas.com/applying/applying-to-university/filling-in-your-ucas-application",
       "https://www.bristol.ac.uk/study/undergraduate/2027/social-policy/bsc-social-policy/"
     ],
-    "hold": null
+    "hold": null,
+    "exclusions": "No cash alternative, housing or stipend."
   },
   {
     "key": "msc-global-health-policy",
@@ -809,7 +832,7 @@
       "stipend": "None",
       "other": "No cash alternative."
     },
-    "funding": "Partial",
+    "funding": "Partial funding",
     "application_url": "https://form.fillout.com/t/m94TL43j9Kus",
     "sources": [
       "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
@@ -819,7 +842,8 @@
       "https://www.bristol.ac.uk/study/language-requirements/profile-c/",
       "https://www.bristol.ac.uk/study/postgraduate/apply/"
     ],
-    "hold": "Confirm course fees and language profile for chosen variant."
+    "hold": "Programme application fee unresolved. Bristol requires a fee for some programmes and its linked policy PDF returned 404.",
+    "exclusions": "No cash alternative, housing or stipend."
   },
   {
     "key": "ma-history",
@@ -845,7 +869,7 @@
       "stipend": "None",
       "other": "No cash alternative."
     },
-    "funding": "Partial",
+    "funding": "Partial funding",
     "application_url": "https://form.fillout.com/t/m94TL43j9Kus",
     "sources": [
       "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
@@ -855,7 +879,8 @@
       "https://www.bristol.ac.uk/study/language-requirements/profile-c/",
       "https://www.bristol.ac.uk/study/postgraduate/apply/"
     ],
-    "hold": "Confirm course fees and language profile for chosen variant."
+    "hold": "Programme application fee unresolved. Bristol requires a fee for some programmes and its linked policy PDF returned 404.",
+    "exclusions": "No cash alternative, housing or stipend."
   },
   {
     "key": "ma-creative-writing",
@@ -881,7 +906,7 @@
       "stipend": "None",
       "other": "No cash alternative."
     },
-    "funding": "Partial",
+    "funding": "Partial funding",
     "application_url": "https://form.fillout.com/t/m94TL43j9Kus",
     "sources": [
       "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
@@ -891,7 +916,8 @@
       "https://www.bristol.ac.uk/study/language-requirements/profile-a/",
       "https://www.bristol.ac.uk/study/postgraduate/apply/"
     ],
-    "hold": "Confirm course fees and language profile for chosen variant."
+    "hold": "Programme application fee unresolved. Bristol requires a fee for some programmes and its linked policy PDF returned 404.",
+    "exclusions": "No cash alternative, housing or stipend."
   },
   {
     "key": "msc-education",
@@ -917,7 +943,7 @@
       "stipend": "None",
       "other": "No cash alternative."
     },
-    "funding": "Partial",
+    "funding": "Partial funding",
     "application_url": "https://form.fillout.com/t/m94TL43j9Kus",
     "sources": [
       "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
@@ -927,7 +953,8 @@
       "https://www.bristol.ac.uk/study/language-requirements/profile-c/",
       "https://www.bristol.ac.uk/study/postgraduate/apply/"
     ],
-    "hold": "Confirm course fees and language profile for chosen variant."
+    "hold": "Programme application fee unresolved. Bristol requires a fee for some programmes and its linked policy PDF returned 404.",
+    "exclusions": "No cash alternative, housing or stipend."
   },
   {
     "key": "msc-nutrition-physical-activity-and-public-health",
@@ -953,7 +980,7 @@
       "stipend": "None",
       "other": "No cash alternative."
     },
-    "funding": "Partial",
+    "funding": "Partial funding",
     "application_url": "https://form.fillout.com/t/m94TL43j9Kus",
     "sources": [
       "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
@@ -963,7 +990,8 @@
       "https://www.bristol.ac.uk/study/language-requirements/profile-e/",
       "https://www.bristol.ac.uk/study/postgraduate/apply/"
     ],
-    "hold": "Confirm course fees and language profile for chosen variant."
+    "hold": "Programme application fee unresolved. Bristol requires a fee for some programmes and its linked policy PDF returned 404.",
+    "exclusions": "No cash alternative, housing or stipend."
   },
   {
     "key": "pise",
@@ -984,12 +1012,12 @@
     "english": "General IELTS Academic 6.5 route. Check programme exceptions.",
     "fees": "OUAC CAD 159 for first three choices plus CAD 90 York document evaluation for applicable Group B applicants. Additional programme fees possible.",
     "coverage": {
-      "tuition": "CAD 45,000/year for four years, CAD 180,000 total. Allocation unconfirmed.",
+      "tuition": "CAD 45,000/year for four years, CAD 180,000 total. Monetary award, no specific tuition or living split claimed.",
       "housing": "No housing award specified",
       "stipend": "No stipend specified",
-      "other": "Mentoring and annual Career Ready Conference registration."
+      "other": "Mentoring and annual Career Ready Conference registration. Cannot combine with automatic entrance awards."
     },
-    "funding": "Partial",
+    "funding": "Partial funding",
     "application_url": "https://futurestudents.yorku.ca/pise",
     "sources": [
       "https://futurestudents.yorku.ca/presidents-international-scholarship-excellence-application-guides",
@@ -999,7 +1027,8 @@
       "https://futurestudents.yorku.ca/requirements/apply",
       "https://www.ouac.on.ca/guide/undergrad-fees/"
     ],
-    "hold": "Confirm applicable fees and award allocation."
+    "hold": null,
+    "exclusions": "No guaranteed full ride. Costs outside the documented award remain with the student."
   },
   {
     "key": "other-qualifications",
@@ -1032,7 +1061,8 @@
       "https://join.hkust.edu.hk/admissions/international-qualifications/application-procedures",
       "https://join.hkust.edu.hk/university-admissions-scholarship-for-other-qualifications-holders"
     ],
-    "hold": "Confirm qualification category, language threshold and rolling funding."
+    "hold": "Confirm qualification category, language threshold and rolling funding.",
+    "exclusions": "No guaranteed full ride. Costs outside the documented award remain with the student."
   },
   {
     "key": "medals",
@@ -1065,7 +1095,8 @@
       "https://join.hkust.edu.hk/admissions/international-qualifications/application-procedures",
       "https://join.hkust.edu.hk/scholarship-scheme-for-international/asian-olympiad-medalists"
     ],
-    "hold": "Confirm language threshold and rolling funding."
+    "hold": "Confirm language threshold and rolling funding.",
+    "exclusions": "No guaranteed full ride. Costs outside the documented award remain with the student."
   },
   {
     "key": "hse",
@@ -1097,7 +1128,8 @@
       "https://admissions.hse.ru/en/undergraduate-apply",
       "https://admissions.hse.ru/en/undergraduate-apply/scholarships_ba"
     ],
-    "hold": "Registration destination returned HTTP 403. Recheck eligibility, benefits, fees and language."
+    "hold": "Registration returned HTTP 403 then 503. Verify nationality, fees, benefits and language.",
+    "exclusions": "No guaranteed full ride. Costs outside the documented award remain with the student."
   },
   {
     "key": "mit",
@@ -1123,7 +1155,7 @@
       "stipend": "No fixed stipend",
       "other": "CSS Profile and parent tax or income evidence. Need met for four years. Standardised test and aid-document expenses are separate. No guaranteed full ride."
     },
-    "funding": "Partial",
+    "funding": "Need-based financial aid",
     "application_url": "https://apply.mitadmissions.org/portal/apply",
     "sources": [
       "https://mitadmissions.org/apply/firstyear/deadlines-requirements/",
@@ -1132,7 +1164,8 @@
       "https://sfs.mit.edu/undergraduate-students/apply-for-aid/international/",
       "https://catalog.mit.edu/degree-charts/computer-science-engineering-course-6-3/"
     ],
-    "hold": null
+    "hold": null,
+    "exclusions": "No guaranteed full ride. Costs outside the documented award remain with the student."
   },
   {
     "key": "harvard",
@@ -1158,7 +1191,7 @@
       "stipend": "No fixed stipend",
       "other": "CSS Profile and IDOC documentation. Family contribution assessed individually. Standardised test and aid-document expenses are separate. No guaranteed full ride."
     },
-    "funding": "Partial",
+    "funding": "Need-based financial aid",
     "application_url": "https://www.commonapp.org/explore/harvard-university/",
     "sources": [
       "https://college.harvard.edu/admissions/apply/international-applicants",
@@ -1167,7 +1200,8 @@
       "https://college.harvard.edu/financial-aid/how-aid-works",
       "https://www.harvard.edu/programs/computer-science/"
     ],
-    "hold": null
+    "hold": null,
+    "exclusions": "No guaranteed full ride. Costs outside the documented award remain with the student."
   },
   {
     "key": "bowdoin",
@@ -1193,7 +1227,7 @@
       "stipend": "No fixed stipend",
       "other": "Scholarships plus a small campus work expectation. Follow CSS Profile and income documentation instructions. Standardised test and aid-document expenses are separate. No guaranteed full ride."
     },
-    "funding": "Partial",
+    "funding": "Need-based financial aid",
     "application_url": "https://www.commonapp.org/explore/bowdoin-college/",
     "sources": [
       "https://www.bowdoin.edu/admissions/apply/international-students/",
@@ -1201,7 +1235,8 @@
       "https://www.bowdoin.edu/admissions/costs-and-aid/index.html",
       "https://www.bowdoin.edu/student-aid/apply-for-aid/international-students.html"
     ],
-    "hold": null
+    "hold": null,
+    "exclusions": "No guaranteed full ride. Costs outside the documented award remain with the student."
   },
   {
     "key": "notre-dame",
@@ -1227,7 +1262,7 @@
       "stipend": "No fixed stipend",
       "other": "Need-based support depends on financial documentation. Standardised test and aid-document expenses are separate. No guaranteed full ride."
     },
-    "funding": "Partial",
+    "funding": "Need-based financial aid",
     "application_url": "https://www.commonapp.org/explore/university-notre-dame/",
     "sources": [
       "https://admissions.nd.edu/apply/how-to-apply/",
@@ -1235,6 +1270,184 @@
       "https://admissions.nd.edu/aid-and-affordability/",
       "https://admissions.nd.edu/information-for/international-applicants/international-faqs/"
     ],
-    "hold": null
+    "hold": null,
+    "exclusions": "No guaranteed full ride. Costs outside the documented award remain with the student."
+  },
+  {
+    "key": "dartmouth",
+    "award": "International Undergraduate Need-Based Aid",
+    "provider": "Dartmouth College",
+    "country": "United States",
+    "code": "US",
+    "cycle": 2027,
+    "verified_on": "2026-12-17",
+    "window": "open",
+    "deadline": "2027-01-02",
+    "deadline_note": "Regular Decision. Aid materials by February 1. See current CSS Profile outage guidance.",
+    "route": "dcom",
+    "degree": "Undergraduate",
+    "programs": "First-year undergraduate programmes including Computer Science",
+    "eligibility": "International first-year applicants. Need-blind admission.",
+    "pakistan": "Yes under international first-year rules, including Pakistan. Aid depends on assessed family finances.",
+    "english": "If first language is not English and under two years of English-medium instruction, submit TOEFL, IELTS, Duolingo or Cambridge.",
+    "fees": "USD 85 or waiver.",
+    "coverage": {
+      "tuition": "Meets 100% of institutionally demonstrated need. Tuition portion depends on assessment.",
+      "housing": "No fixed housing award",
+      "stipend": "No fixed stipend",
+      "other": "See financial aid checklist for international family income documents. Standardised test and aid-document expenses are separate. No guaranteed full ride."
+    },
+    "funding": "Need-based financial aid",
+    "application_url": "https://www.commonapp.org/explore/dartmouth-college/",
+    "sources": [
+      "https://admissions.dartmouth.edu/apply-dartmouth",
+      "https://admissions.dartmouth.edu/glossary-term/international-students",
+      "https://admissions.dartmouth.edu/estimate-your-cost/apply-financial-aid",
+      "https://admissions.dartmouth.edu/glossary-term/application-fee",
+      "https://admissions.dartmouth.edu/glossary-question/if-english-not-my-first-language-am-i-required-submit-language-proficiency-test"
+    ],
+    "hold": null,
+    "exclusions": "No guaranteed full ride. Costs outside the documented award remain with the student."
+  },
+  {
+    "key": "williams",
+    "award": "International Undergraduate Need-Based Aid",
+    "provider": "Williams College",
+    "country": "United States",
+    "code": "US",
+    "cycle": 2027,
+    "verified_on": "2026-12-17",
+    "window": "open",
+    "deadline": "2027-01-04",
+    "deadline_note": "Regular Decision. Aid deadline January 15 per international checklist.",
+    "route": "wcom",
+    "degree": "Undergraduate",
+    "programs": "First-year undergraduate programmes including Computer Science",
+    "eligibility": "International first-year applicants applying for financial aid.",
+    "pakistan": "Yes under international first-year rules, including Pakistan. Aid depends on assessed family finances.",
+    "english": "TOEFL, IELTS or Duolingo encouraged when school instruction is not in English.",
+    "fees": "USD 65 or waiver.",
+    "coverage": {
+      "tuition": "Meets 100% of institutionally demonstrated need. Tuition portion depends on assessment.",
+      "housing": "No fixed housing award",
+      "stipend": "No fixed stipend",
+      "other": "No loans or work-study expectation. Assessment includes books and travel. Standardised test and aid-document expenses are separate. No guaranteed full ride."
+    },
+    "funding": "Need-based financial aid",
+    "application_url": "https://www.commonapp.org/explore/williams-college/",
+    "sources": [
+      "https://www.williams.edu/admission-aid/how-to-apply/additional-applicant-information/international/",
+      "https://www.williams.edu/admission-aid/how-to-apply/first-year/",
+      "https://www.williams.edu/admission-aid/tuition-aid/",
+      "https://www.williams.edu/admission-aid/tuition-aid/requirements-and-deadlines/#international"
+    ],
+    "hold": null,
+    "exclusions": "No guaranteed full ride. Costs outside the documented award remain with the student."
+  },
+  {
+    "key": "swarthmore",
+    "award": "International Undergraduate Need-Based Aid",
+    "provider": "Swarthmore College",
+    "country": "United States",
+    "code": "US",
+    "cycle": 2027,
+    "verified_on": "2026-12-17",
+    "window": "open",
+    "deadline": "2027-01-04",
+    "deadline_note": "Regular Decision admission and aid deadline. File CSS Profile with income documents.",
+    "route": "scom",
+    "degree": "Undergraduate",
+    "programs": "First-year programmes including Computer Science and Engineering",
+    "eligibility": "Request aid when applying. International admissions consider financial need.",
+    "pakistan": "Yes under international first-year rules, including Pakistan. Aid depends on assessed family finances.",
+    "english": "TOEFL, IELTS or Duolingo encouraged for mainly non-English instruction. Follow overseas high school component rules.",
+    "fees": "USD 60 or waiver.",
+    "coverage": {
+      "tuition": "Meets 100% of institutionally demonstrated need. Tuition portion depends on assessment.",
+      "housing": "No fixed housing award",
+      "stipend": "No fixed stipend",
+      "other": "Package may cover fees, housing, food, academic supplies, some personal expenses and USD 800 annual book allowance. Standardised test and aid-document expenses are separate. No guaranteed full ride."
+    },
+    "funding": "Need-based financial aid",
+    "application_url": "https://www.commonapp.org/explore/swarthmore-college/",
+    "sources": [
+      "https://www.swarthmore.edu/admissions-aid/international-students",
+      "https://www.swarthmore.edu/admissions-aid/application-materials-deadlines",
+      "https://www.swarthmore.edu/admissions-aid/apply-a-first-year-student",
+      "https://www.swarthmore.edu/financial-aid/international-students",
+      "https://www.swarthmore.edu/financial-aid/financial-aid-deadlines"
+    ],
+    "hold": null,
+    "exclusions": "No guaranteed full ride. Costs outside the documented award remain with the student."
+  },
+  {
+    "key": "york-entrance",
+    "award": "International Automatic Entrance Scholarships",
+    "provider": "York University",
+    "country": "Canada",
+    "code": "CA",
+    "cycle": 2027,
+    "verified_on": "2026-12-17",
+    "window": "open",
+    "deadline": "2027-03-24",
+    "deadline_note": "Fall international admission deadline. Earlier programme deadlines and capacity limits apply. Automatic scholarship review.",
+    "route": "yapply",
+    "degree": "Undergraduate",
+    "programs": "Full-time undergraduate programmes. Check programme-specific restrictions.",
+    "eligibility": "International high-school applicants with fewer than 24 transfer credits. Distinction at 90% or higher excludes CS, Cybersecurity and Engineering unless completing Ontario curriculum for Fall 2027. Merit at 80–89.9%. Entrance at 75–79.9% also covers eligible transfers.",
+    "pakistan": "International fee payers including qualifying Pakistani applicants.",
+    "english": "General IELTS Academic 6.5 route. Check programme exceptions.",
+    "fees": "OUAC CAD 159 for first three choices plus CAD 90 York document evaluation for applicable Group B applicants. Additional programme fees possible.",
+    "coverage": {
+      "tuition": "Distinction CAD 15,000 then 7,500 per year up to 37,500. Merit CAD 10,000 then 5,000 per year up to 25,000. Entrance CAD 5,000 once.",
+      "housing": "No housing award specified",
+      "stipend": "No stipend specified",
+      "other": "Renewable awards require 24 York credits annually and GPA 7.5. Cannot combine with PISE."
+    },
+    "funding": "Partial funding",
+    "application_url": "https://futurestudents.yorku.ca/requirements/apply",
+    "sources": [
+      "https://futurestudents.yorku.ca/financing-your-degree/international-scholarships",
+      "https://futurestudents.yorku.ca/how-do-i-apply",
+      "https://futurestudents.yorku.ca/requirements/language-tests",
+      "https://www.ouac.on.ca/guide/undergrad-fees/"
+    ],
+    "hold": null,
+    "exclusions": "No guaranteed full ride. Costs outside the documented award remain with the student."
+  },
+  {
+    "key": "york-transfer",
+    "award": "York International Transfer Award",
+    "provider": "York University",
+    "country": "Canada",
+    "code": "CA",
+    "cycle": 2027,
+    "verified_on": "2026-12-17",
+    "window": "open",
+    "deadline": "2027-03-24",
+    "deadline_note": "Fall international admission deadline. Earlier programme deadlines and capacity limits apply. Automatic scholarship review.",
+    "route": "yapply",
+    "degree": "Undergraduate",
+    "programs": "Full-time undergraduate programmes. Check programme-specific restrictions.",
+    "eligibility": "International transfers with 24 or more transfer credits and at least 75% final average.",
+    "pakistan": "International fee payers including qualifying Pakistani applicants.",
+    "english": "General IELTS Academic 6.5 route. Check programme exceptions.",
+    "fees": "OUAC CAD 159 for first three choices plus CAD 90 York document evaluation for applicable Group B applicants. Additional programme fees possible.",
+    "coverage": {
+      "tuition": "CAD 2,500 once.",
+      "housing": "No housing award specified",
+      "stipend": "No stipend specified",
+      "other": "Cannot combine with Provost’s Award or PISE."
+    },
+    "funding": "Partial funding",
+    "application_url": "https://futurestudents.yorku.ca/requirements/apply",
+    "sources": [
+      "https://futurestudents.yorku.ca/financing-your-degree/international-scholarships",
+      "https://futurestudents.yorku.ca/how-do-i-apply",
+      "https://futurestudents.yorku.ca/requirements/language-tests",
+      "https://www.ouac.on.ca/guide/undergrad-fees/"
+    ],
+    "hold": null,
+    "exclusions": "No guaranteed full ride. Costs outside the documented award remain with the student."
   }
 ]

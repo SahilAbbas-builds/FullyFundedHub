@@ -18,10 +18,22 @@ export function daysUntil(deadline, now = new Date()) {
 
 const normalize = value => String(value ?? '').trim().toLowerCase();
 
+// Preserve legacy database values and recognise explicit reviewed coverage only.
+export function fundingClass(row) {
+  const label = row.funding_amount?.split(' — ')[0];
+  return ['Full tuition','Need-based financial aid'].includes(label) ? label : row.funding_type;
+}
+
+export function fundingLabel(row) {
+  const type = fundingClass(row);
+  return type === 'Full' ? 'Fully funded' : type === 'Partial' ? 'Partial funding' : type || 'Funding unspecified';
+}
+
 export function matches(row, filters, search) {
+  row = {...row, funding_type: fundingClass(row)};
   if (filterKeys.some(key => filters[key] && normalize(row[key]) !== normalize(filters[key]))) return false;
   if (!normalize(search)) return true;
-  const words = [row.title, row.organization, row.description, ...filterKeys.map(key => row[key])];
+  const words = [fundingLabel(row),row.title, row.organization, row.description, ...filterKeys.map(key => row[key])];
   for (const [label, [key, value]] of Object.entries(shortcuts)) {
     if (normalize(row[key]) === normalize(value)) words.push(label);
   }
