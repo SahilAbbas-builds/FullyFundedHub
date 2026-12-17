@@ -1,5 +1,5 @@
 import { PGlite } from '@electric-sql/pglite';
-import {sql,digest,drafts} from '../../scripts/funding-review.js';
+import {sql,digest,drafts,preflight} from '../../scripts/funding-review.js';
 import assert from 'node:assert/strict';
 const db=new PGlite();
 const rows=drafts();
@@ -18,6 +18,10 @@ await copy.exec('create table public.opportunities(id uuid default gen_random_uu
 const peer=rows.find(r=>r.organization==='American University in Bulgaria');
 await copy.query('insert into public.opportunities (organization,title,application_url,status) values ($1,$2,$3,$4)',
   [peer.organization,'AUBG Distinguished Scholarship 2027',peer.application_url,'published']);
+const before=(await copy.exec(preflight())).find(r=>r.rows.length===26).rows;
+assert.equal(before.filter(r=>Number(r.matches)===1).length,1);
+assert.equal(before.filter(r=>Number(r.shared_link_review)===1).length,10);
+assert(before.every(r=>Number(r.catalog_rows)===1));
 await copy.exec(batch);
 await copy.exec(batch);
 const result=(await copy.query('select * from public.opportunities')).rows;
@@ -31,6 +35,8 @@ await copy.close();
 const restricted=new PGlite();
 await restricted.exec('create table public.opportunities(id uuid default gen_random_uuid() primary key,'+schema+')');
 await restricted.exec('create role reviewer; alter table public.opportunities enable row level security; grant select, insert, update on public.opportunities to reviewer; set role reviewer');
+await assert.rejects(restricted.exec(preflight()), /complete duplicate visibility/);
+await restricted.exec('rollback');
 await assert.rejects(restricted.exec(batch), /complete duplicate visibility/);
 await restricted.exec('rollback; reset role');
 assert.equal((await restricted.query('select * from public.opportunities')).rows.length,0);

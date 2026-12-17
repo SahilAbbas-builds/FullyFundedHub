@@ -60,12 +60,7 @@ export function duplicate(candidate, existing) {
     && String(existing.deadline || '').slice(0,10) === candidate.deadline;
 }
 
-export function sql(day = today(), approval) {
-  if (approval !== undefined) assert.equal(approval,digest);
-  const rows = drafts(day);
-  const fields = Object.keys(rows[0]);
-  const data = JSON.stringify(rows);
-  assert(!data.includes('$batch$'));
+function matchingSQL() {
   const normalized = field => "regexp_replace(lower("+field+"), '[^a-z0-9]', '', 'g')";
   const title=normalized('o.title'), full=normalized('d.title');
   const provider=normalized('d.organization');
@@ -76,6 +71,41 @@ export function sql(day = today(), approval) {
         ${title} IN (left(${full},-4), left(${short},-4)))
     )
   )`;
+  return same;
+}
+
+// The result names only batch candidates. Existing titles, IDs and URLs stay private.
+export function preflight(day = today()) {
+  const data = JSON.stringify(drafts(day).map(({title,organization,deadline,application_url}) =>
+    ({title,organization,deadline,application_url})));
+  assert(!data.includes('$batch$'));
+  return `BEGIN READ ONLY;
+SET LOCAL statement_timeout = '15s';
+SET LOCAL search_path = pg_catalog;
+DO $guard$ BEGIN
+  IF row_security_active('public.opportunities'::regclass)
+    THEN RAISE EXCEPTION 'Cannot establish complete duplicate visibility'; END IF;
+END $guard$;
+WITH candidates AS (
+  SELECT * FROM jsonb_to_recordset($batch$${data}$batch$::jsonb)
+    AS batch(title text, organization text, deadline date, application_url text)
+)
+SELECT d.title AS candidate, (SELECT count(*) FROM public.opportunities) AS catalog_rows,
+  count(*) FILTER (WHERE ${matchingSQL()}) AS matches,
+  count(*) FILTER (WHERE o.application_url = d.application_url) AS shared_link_review,
+  count(*) FILTER (WHERE lower(trim(o.organization)) = lower(trim(d.organization))) AS provider_review
+FROM candidates d LEFT JOIN public.opportunities o ON true
+GROUP BY d.title, d.organization, d.deadline, d.application_url ORDER BY d.title;
+ROLLBACK;`;
+}
+
+export function sql(day = today(), approval) {
+  if (approval !== undefined) assert.equal(approval,digest);
+  const rows = drafts(day);
+  const fields = Object.keys(rows[0]);
+  const data = JSON.stringify(rows);
+  assert(!data.includes('$batch$'));
+  const same = matchingSQL();
   return `BEGIN ISOLATION LEVEL READ COMMITTED;
 SET LOCAL lock_timeout = '2s';
 SET LOCAL statement_timeout = '10s';
@@ -101,12 +131,15 @@ ${approval === undefined ? 'ROLLBACK' : 'COMMIT'};`;
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [mode, arg, ...extra] = process.argv.slice(2);
   assert(!extra.length);
-  if (mode === '--trial-sql' && !arg) console.log(sql());
+  if (mode === '--preflight-sql' && !arg) console.log(preflight());
+  else if (mode === '--trial-sql' && !arg) console.log(sql());
   else if (mode === '--draft-sql' && arg) console.log(sql(today(),arg));
   else {
     assert(!mode || mode === '--compare');
     const existing = mode ? JSON.parse(readFileSync(arg,'utf8')) : [];
     assert(Array.isArray(existing) && (!mode || existing.length));
+    assert(existing.every(e=>typeof e.title === 'string' && 'organization' in e && 'deadline' in e),
+      'Comparison needs title, organization and deadline for every row');
     const matches = drafts().filter(row => existing.some(e=>duplicate(row,e)));
     console.log(JSON.stringify({digest, awards:awards.length,held:awards.filter(a=>a.hold).length,
       draftsBeforeConflictCheck:drafts().length, compared:existing.length,

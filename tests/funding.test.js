@@ -48,3 +48,13 @@ test('coverage filters distinguish tuition and need from full packages',()=>{
   assert.equal(fundingLabel({funding_type:'Full'}),'Fully funded');
   assert.equal(fundingLabel({funding_type:'Partial'}),'Partial funding');
 });
+
+import {readFileSync} from 'node:fs';
+import {preflight} from '../scripts/funding-review.js';
+test('owner duplicate report is read-only and matches the pinned batch',()=>{
+  const report=preflight(day);
+  assert.equal(readFileSync(new URL('../scripts/review-duplicates.sql',import.meta.url),'utf8').trim(),report);
+  assert.match(report,/^BEGIN READ ONLY;/);
+  assert.match(report,/ROLLBACK;$/);
+  assert.doesNotMatch(report,/\b(INSERT|UPDATE|DELETE|TRUNCATE|ALTER|DROP|GRANT|REVOKE)\b/i);
+});
