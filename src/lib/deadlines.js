@@ -52,6 +52,7 @@ export function calendarEvent({ id, title, deadline }, now = new Date()) {
     'SUMMARY:Application deadline — ' + summary,
     'URL:https://fullyfundedhub.com/opportunities/' + safeId,
     'DESCRIPTION:Confirm the exact closing time with the official provider.',
+    ...(daysUntil(day, now) > 1 ? ['BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:Application deadline tomorrow','END:VALARM'] : []),
     'END:VEVENT', 'END:VCALENDAR', '',
   ].map(fold).join('\r\n');
 }

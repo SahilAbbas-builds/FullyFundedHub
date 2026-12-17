@@ -2,10 +2,10 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { supabase } from '@/api/supabaseClient';
-import HeroBackground from '@/components/HeroBackground';
+
 import OpportunityCard from '@/components/OpportunityCard';
 import SEO from '@/components/SEO';
-import { Search, ArrowRight, ShieldCheck, Mail, Compass, FileCheck, Send, Loader2 } from 'lucide-react';
+import { Search, ArrowRight, Globe2, Mail, Compass, FileCheck, Send, Loader2 } from 'lucide-react';
 
 import CatalogError from '@/components/CatalogError';
 import { useCatalog } from '@/hooks/useCatalog';
@@ -65,32 +65,21 @@ export default function Home() {
 
   const steps = [
     { icon: Compass, title: 'Discover', desc: 'Search and filter through verified scholarships and internships tailored to your goals.', accent: 'primary' },
-    { icon: FileCheck, title: 'Verify', desc: 'Every listing is checked by our team — real deadlines, real funding, real eligibility.', accent: 'accent' },
+    { icon: FileCheck, title: 'Verify', desc: 'Read the eligibility checklist and confirm the closing date with the official provider.', accent: 'accent' },
     { icon: Send, title: 'Apply', desc: 'Click through to the official application and track your deadlines in your dashboard.', accent: 'primary' },
   ];
 
   return (
     <div className="overflow-hidden">
-      <SEO title="FullyFundedHub — Verified Scholarships & Internships Worldwide" description="Browse manually verified, fully funded scholarships and internships worldwide. Real deadlines, real funding, no fake listings — updated regularly." />
+      <SEO title="FullyFundedHub — Scholarships & Internships Worldwide" description="Explore international scholarships and internships, compare tuition and living support, and plan your applications by deadline." />
 
-      {/* Hero */}
-      <section className="relative min-h-[88vh] flex items-center justify-center px-4">
-        <HeroBackground />
-        <div className="relative z-10 max-w-4xl mx-auto text-center py-20">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-xs font-medium text-primary mb-8 animate-fade-in">
-            <ShieldCheck className="w-3.5 h-3.5" />
-            Every listing is manually verified
-          </div>
-          <h1 className="font-heading text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.05] tracking-tight animate-fade-up">
-            Real opportunities.
-            <br />
-            <span className="gradient-text">Verified.</span> No noise.
-          </h1>
-          <p className="mt-6 text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed animate-fade-up" style={{ animationDelay: '0.1s' }}>
-            Curated, fully funded scholarships and internships for students who want to study and work abroad.
-          </p>
-
-          <form onSubmit={handleSearch} className="mt-10 max-w-xl mx-auto animate-fade-up" style={{ animationDelay: '0.2s' }}>
+      <section className="atlas-hero">
+        <div className="atlas-grid">
+        <div className="relative z-10 min-w-0">
+          <p className="eyebrow flex items-center gap-2"><Globe2 size={17}/> International study & funding</p>
+          <h1>Find funding.<br/><em>Go further.</em></h1>
+          <p className="text-lg leading-relaxed max-w-lg text-slate-300">Explore scholarships and internships worldwide. Compare what’s covered and plan your next application.</p>
+          <form onSubmit={handleSearch} className="mt-7 max-w-xl" style={{ animationDelay: '0.2s' }}>
             <div className="relative glass-card rounded-2xl p-2 flex items-center gap-2 shadow-2xl shadow-black/40">
               <Search className="w-5 h-5 text-muted-foreground ml-3 flex-shrink-0" />
               <input
@@ -110,7 +99,7 @@ export default function Home() {
             </div>
           </form>
 
-          <div className="mt-6 flex flex-wrap justify-center gap-3 animate-fade-up" style={{ animationDelay: '0.3s' }}>
+          <div className="mt-5 flex flex-wrap gap-2" style={{ animationDelay: '0.3s' }}>
             {Object.keys(shortcuts).map((tag) => (
               <Link
                 key={tag}
@@ -122,21 +111,13 @@ export default function Home() {
             ))}
           </div>
         </div>
-      </section>
-
-      {/* Stats bar */}
-      <section className="border-y border-white/5 bg-surface-1">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-          <div className="grid grid-cols-2 gap-6">
-            {stats.map((stat, i) => (
-              <div key={i} className="text-center">
-                <div className="font-heading text-3xl sm:text-4xl font-bold gradient-text">
-                  {stat.value}
-                </div>
-                <div className="text-sm text-muted-foreground mt-1">{stat.label}</div>
-              </div>
-            ))}
-          </div>
+        <div className="atlas-art" aria-hidden="true">
+          <img src="/atlas.svg" width="640" height="640" alt="" />
+        </div>
+        </div>
+        <div className="atlas-strip">
+          {stats.map(stat=><div key={stat.label}><strong>{stat.value}</strong>{stat.label}</div>)}
+          <Link to="/planner">Build my shortlist <ArrowRight size={17}/></Link>
         </div>
       </section>
 

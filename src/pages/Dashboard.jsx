@@ -77,6 +77,10 @@ export default function Dashboard() {
       >
         <h1 className="font-heading text-4xl font-bold">My Dashboard</h1>
         <p className="text-muted-foreground mt-2">Your saved opportunities, sorted by deadline urgency.</p>
+        <div className="dashboard-links">
+          <Link to="/planner?view=Track"><span>My applications</span>Review stages & alerts →</Link>
+          <Link to="/planner"><span>Explore matches</span>Compare scholarships →</Link>
+        </div>
       </motion.div>
 
       {upcoming.length > 0 && (
