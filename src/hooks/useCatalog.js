@@ -17,7 +17,7 @@ export function useCatalog(home = false) {
     staleTime: 30000,
     retry: false,
     queryFn: ({ signal }) => readPages((from, to) =>
-      published(home ? cards : cards + ',description', { count: 'exact' })
+      published(home ? cards : cards + ',description,eligibility_criteria', { count: 'exact' })
         .order('id').range(from, to).abortSignal(request(signal))
     ),
   });

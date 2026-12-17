@@ -172,6 +172,7 @@ export default function OpportunityDetail() {
               {daysLeft !== null && daysLeft < 0 && (
                 <p className="mt-3 text-sm text-amber-300">This deadline has passed. Check the provider’s site for the next intake.</p>
               )}
+              <Link to={'/planner?item='+opp.id} className="plan-action mt-5">Check eligibility & track</Link>
               <DeadlineTools key={opp.id} opportunity={opp} url={pageUrl} />
             </div>
 

@@ -1,5 +1,7 @@
 # FullyFundedHub
 
+[Student planner architecture and testing](docs/planner.md) · [Scholarship evidence review](docs/publication-review.md)
+
 [Live website](https://fullyfundedhub.com) · [Browse opportunities](https://fullyfundedhub.com/opportunities) · [Operations guide](docs/operations.md)
 
 FullyFundedHub helps students find scholarships and internships, check deadlines and reach official application pages. The public catalog works without an account. Signed-in students can keep a shortlist in their dashboard.

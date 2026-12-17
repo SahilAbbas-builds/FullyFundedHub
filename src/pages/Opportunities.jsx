@@ -1,5 +1,5 @@
 ﻿import { useState, useMemo } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import CatalogError from '@/components/CatalogError';
 import { inWindow, windows } from '@/lib/deadlines';
 import { useCatalog } from '@/hooks/useCatalog';
@@ -59,6 +59,7 @@ export default function Opportunities() {
 
       <div className="mb-8">
         <h1 className="font-heading text-4xl font-bold">All Opportunities</h1>
+        <Link className="inline-block text-primary mt-3 underline underline-offset-4" to="/planner">Find matches and compare funding →</Link>
         <p className="text-muted-foreground mt-2">Browse verified scholarships and internships from around the world.</p>
       </div>
 
